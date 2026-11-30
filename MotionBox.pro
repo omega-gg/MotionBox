@@ -265,6 +265,7 @@ OTHER_FILES += 3rdparty.sh \
                content/PanelSubtitles.qml \
                content/PanelOutput.qml \
                content/PanelDownloads.qml \
+               content/PanelAccount.qml \
                content/PanelEdit.qml \
                content/PanelAdd.qml \
                content/PanelPreview.qml \
@@ -321,6 +322,9 @@ OTHER_FILES += 3rdparty.sh \
                content/PageOutputSettings.qml \
                content/PageOutputAdvanced.qml \
                content/PageDownloads.qml \
+               content/PageAccount.qml \
+               content/PageAccountLogin.qml \
+               content/PageAccountUser.qml \
                content/PageAmbient.qml \
                content/BaseContextualList.qml \
                content/ContextualFolder.qml \

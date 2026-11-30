@@ -54,6 +54,7 @@
 #include <WViewDrag>
 #include <WWindow>
 #include <WCache>
+#include <WAccount>
 #include <WActionCue>
 #include <WInputCue>
 #include <WLoaderNetwork>
@@ -126,6 +127,12 @@ static const QString CORE_VERSION = "3.0.0-3";
 static const int CORE_CACHE        = 1048576 * 100; // 100 megabytes
 static const int CORE_CACHE_PIXMAP = 1048576 *  30; //  30 megabytes
 
+// NOTE: MonkeyPlus account, the anon key is public by design.
+static const QString CORE_ACCOUNT_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmF"
+                                        "zZSIsInJlZiI6Inpmd2ZsYW1na3d5YXVwYnhmbm5vIiwicm9sZSI6ImF"
+                                        "ub24iLCJpYXQiOjE3NzQyMTY5NTgsImV4cCI6MjA4OTc5Mjk1OH0.4i6"
+                                        "zwtOJ6Gxi25OQpQBDNIGnzpRETO7Km8NjLvLmAV8";
+
 #ifndef SK_DEPLOY
 #ifdef Q_OS_MACOS
 static const QString PATH_STORAGE = "/../../../storage";
@@ -142,7 +149,8 @@ static const QString PATH_BACKEND = "../../backend";
 
 ControllerCore::ControllerCore() : WController()
 {
-    _online = NULL;
+    _online  = NULL;
+    _account = NULL;
 
     _cache = NULL;
 
@@ -637,15 +645,30 @@ ControllerCore::ControllerCore() : WController()
     _online = new DataOnline(this);
 
     //---------------------------------------------------------------------------------------------
+    // Account
+
+    _account = new WAccount(this);
+
+    _account->setUrl("https://zfwflamgkwyaupbxfnno.supabase.co/auth/v1");
+    _account->setKey(CORE_ACCOUNT_KEY);
+
+    _account->setUrlCheck("https://get.omega.gg/api/monkeyplus/access");
+
+    _account->load();
+
+    //---------------------------------------------------------------------------------------------
     // QML
 
     qmlRegisterType<DataOnline>("Sky", 1,0, "DataOnline");
+
+    qmlRegisterUncreatableType<WAccount>("Sky", 1,0, "Account", "Account is not creatable");
 
     wControllerDeclarative->setContextProperty("controllerFile",     wControllerFile);
     wControllerDeclarative->setContextProperty("controllerNetwork",  wControllerNetwork);
     wControllerDeclarative->setContextProperty("controllerPlaylist", wControllerPlaylist);
 
-    wControllerDeclarative->setContextProperty("online", _online);
+    wControllerDeclarative->setContextProperty("online",  _online);
+    wControllerDeclarative->setContextProperty("account", _account);
 
     //---------------------------------------------------------------------------------------------
 

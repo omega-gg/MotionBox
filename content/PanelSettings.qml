@@ -55,6 +55,7 @@ PanelSettingsSplit
         panelSubtitles.collapse();
         panelOutput   .collapse();
         panelDownloads.collapse();
+        panelAccount  .collapse();
 
         loadPage();
 

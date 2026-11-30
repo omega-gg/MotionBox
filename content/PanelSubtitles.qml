@@ -143,6 +143,7 @@ PanelSettingsAction
         panelSettings .collapse();
         panelOutput   .collapse();
         panelDownloads.collapse();
+        panelAccount  .collapse();
 
         loadPage();
 

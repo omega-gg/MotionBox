@@ -863,15 +863,9 @@ Item
     {
         id: buttonExpand
 
-//#MAC
-        anchors.right: parent.right
+        anchors.right: buttonUser.left
 
-        anchors.rightMargin: st.dp16
-//#ELSE
-        anchors.right: buttonIconify.left
-
-        anchors.rightMargin: st.dp32
-//#END
+        anchors.rightMargin: st.dp12
 
         anchors.verticalCenter: buttonBackward.verticalCenter
 
@@ -888,6 +882,38 @@ Item
         iconSourceSize: st.size20x20
 
         onPressed: gui.toggleExpand()
+    }
+
+    ButtonPushIcon
+    {
+        id: buttonUser
+
+//#MAC
+        anchors.right: parent.right
+
+        anchors.rightMargin: st.dp16
+//#ELSE
+        anchors.right: buttonIconify.left
+
+        anchors.rightMargin: st.dp32
+//#END
+
+        anchors.verticalCenter: buttonBackward.verticalCenter
+
+        width : st.dp38
+        height: pSize
+
+        checkable: true
+        checked  : panelAccount.isExposed
+
+        icon          : st.icon16x16_user
+        iconSourceSize: st.size16x16
+
+//#QT_4
+        onPressed: panelAccount.toggleExpose()
+//#ELSE
+        onPressed: Qt.callLater(panelAccount.toggleExpose)
+//#END
     }
 
 //#MAC

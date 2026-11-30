@@ -48,6 +48,7 @@ class WAbstractHook;
 class WHookOutput;
 class WWindow;
 class WCache;
+class WAccount;
 class WLoaderNetwork;
 class WLoaderWeb;
 class WLoaderSuggest;
@@ -321,6 +322,8 @@ private: // Variables
 
     DataLocal    _local;
     DataOnline * _online;
+
+    WAccount * _account;
 
     WCache * _cache;
 

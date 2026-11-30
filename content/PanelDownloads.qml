@@ -202,6 +202,7 @@ BasePanelSettings
         panelSettings .collapse();
         panelSubtitles.collapse();
         panelOutput   .collapse();
+        panelAccount  .collapse();
 
         loadPage();
 

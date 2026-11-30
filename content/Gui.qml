@@ -141,6 +141,9 @@ Item
 
     /* read */ property int actionZoom: 31
 
+    /* read */ property int actionAccountExpose  : 32
+    /* read */ property int actionAccountCollapse: 33
+
     //---------------------------------------------------------------------------------------------
     // Private
 
@@ -914,6 +917,12 @@ Item
 
             return;
         }
+        else if (panelAccount.isExposed)
+        {
+            panelAccount.collapse();
+
+            return;
+        }
         // NOTE: We don't want to expand further when expanded or the panelRelated is exposed.
         else if (window.fullScreen == false || isExpanded == false || panelRelated.isExposed)
         {
@@ -958,6 +967,7 @@ Item
         panelSubtitles.collapse();
         panelOutput   .collapse();
         panelDownloads.collapse();
+        panelAccount  .collapse();
 
         playlistTemp.clearTracks();
 
@@ -1087,6 +1097,7 @@ Item
         panelSubtitles.collapse();
         panelOutput   .collapse();
         panelDownloads.collapse();
+        panelAccount  .collapse();
 
         panelTag.collapse();
 
@@ -3101,6 +3112,10 @@ Item
             {
                 panelDownloads.collapse();
             }
+            else if (panelAccount.isExposed)
+            {
+                panelAccount.collapse();
+            }
             else if (panelTag.isExposed)
             {
                 panelTag.collapse();
@@ -3595,6 +3610,9 @@ Item
             else if (id == actionDownloadsExpose)   panelDownloads.expose  ();
             else if (id == actionDownloadsCollapse) panelDownloads.collapse();
 
+            else if (id == actionAccountExpose)   panelAccount.expose  ();
+            else if (id == actionAccountCollapse) panelAccount.collapse();
+
             else if (id == actionSearchExpose) lineEditSearch.setFocus();
 
             else if (id == actionMaximizeExpose)  exposeMaximize ();
@@ -3686,6 +3704,8 @@ Item
         PanelOutput { id: panelOutput }
 
         PanelDownloads { id: panelDownloads }
+
+        PanelAccount { id: panelAccount }
     }
 
     BarControls { id: barControls }

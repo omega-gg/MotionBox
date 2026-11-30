@@ -70,6 +70,7 @@ PanelSettingsAction
         panelSettings .collapse();
         panelSubtitles.collapse();
         panelDownloads.collapse();
+        panelAccount  .collapse();
 
         loadPage();
 

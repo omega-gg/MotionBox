@@ -68,4 +68,6 @@ cp "$solid"/list.svg icons
 
 cp "$solid"/power-off.svg icons
 
+cp "$solid"/user.svg icons
+
 cp "$solid"/heart.svg icons

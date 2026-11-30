@@ -182,6 +182,8 @@ StyleComponents
 
     property url icon_shutdown: "icons/power-off.svg"
 
+    property url icon_user: "icons/user.svg"
+
     property url icon_tevolution: "icons/tevolution.svg"
 
     property url icon_love: "icons/heart.svg"
@@ -230,6 +232,8 @@ StyleComponents
     property url icon16x16_list: icon_list
 
     property url icon16x16_shutdown: icon_shutdown
+
+    property url icon16x16_user: icon_user
 
     //---------------------------------------------------------------------------------------------
     // 18x18

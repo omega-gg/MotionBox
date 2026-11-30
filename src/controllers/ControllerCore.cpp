@@ -66,6 +66,8 @@
 #include <WLoaderRecent>
 #include <WLoaderTracks>
 #include <WLoaderDownloads>
+#include <WLoaderAccount>
+#include <WAccountPush>
 #include <WHookOutputBarcode>
 #include <WHookTorrent>
 #include <WDownloadHookTorrent>
@@ -128,6 +130,8 @@ static const int CORE_CACHE        = 1048576 * 100; // 100 megabytes
 static const int CORE_CACHE_PIXMAP = 1048576 *  30; //  30 megabytes
 
 // NOTE: MonkeyPlus account, the anon key is public by design.
+static const QString CORE_ACCOUNT = "https://zfwflamgkwyaupbxfnno.supabase.co";
+
 static const QString CORE_ACCOUNT_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmF"
                                         "zZSIsInJlZiI6Inpmd2ZsYW1na3d5YXVwYnhmbm5vIiwicm9sZSI6ImF"
                                         "ub24iLCJpYXQiOjE3NzQyMTY5NTgsImV4cCI6MjA4OTc5Mjk1OH0.4i6"
@@ -151,6 +155,7 @@ ControllerCore::ControllerCore() : WController()
 {
     _online  = NULL;
     _account = NULL;
+    _push    = NULL;
 
     _cache = NULL;
 
@@ -649,10 +654,17 @@ ControllerCore::ControllerCore() : WController()
 
     _account = new WAccount(this);
 
-    _account->setUrl("https://zfwflamgkwyaupbxfnno.supabase.co/auth/v1");
+    _account->setUrl(CORE_ACCOUNT + "/auth/v1");
     _account->setKey(CORE_ACCOUNT_KEY);
 
     _account->setUrlCheck("https://get.omega.gg/api/monkeyplus/access");
+
+    // NOTE: The history playlists are fetched through the account.
+    wControllerPlaylist->registerLoader(WBackendNetQuery::TypeAccount,
+                                        new WLoaderAccount(_account,
+                                                           CORE_ACCOUNT + "/rest/v1/rpc", this));
+
+    connect(_account, SIGNAL(connectedChanged()), this, SLOT(onConnected()));
 
     _account->load();
 
@@ -1624,6 +1636,32 @@ void ControllerCore::onFeedUpdated()
         delete _loaderDownloads;
 
         _loaderDownloads = NULL;
+    }
+
+    // NOTE: The tracks feed can be created after the account connects.
+    if (_account) onConnected();
+}
+
+void ControllerCore::onConnected()
+{
+    if (_account->isConnected())
+    {
+        if (_push || _feeds->itemLabel(0) != "tracks") return;
+
+        WPlaylist * history = _feeds->createLibraryItemAt(0, true)->toPlaylist();
+
+        QString url = CORE_ACCOUNT + "/rest/v1/rpc/";
+
+        _push = new WAccountPush(_account, history, "motionbox",
+                                  url + "history_device", url + "history_push", this);
+    }
+    else if (_push)
+    {
+        _push->playlist()->tryDelete();
+
+        delete _push;
+
+        _push = NULL;
     }
 }
 

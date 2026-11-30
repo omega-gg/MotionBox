@@ -55,6 +55,7 @@ class WLoaderSuggest;
 class WLoaderRecent;
 class WLoaderTracks;
 class WLoaderDownloads;
+class WAccountPush;
 class WBackendIndex;
 class WBackendNet;
 class WLibraryFolderRelated;
@@ -240,6 +241,8 @@ private slots:
     void onFeedChanged();
     void onFeedUpdated();
 
+    void onConnected();
+
     void onMediaLoaded(WMediaReply * reply);
 
     void onQueryEnded    ();
@@ -323,7 +326,8 @@ private: // Variables
     DataLocal    _local;
     DataOnline * _online;
 
-    WAccount * _account;
+    WAccount     * _account;
+    WAccountPush * _push;
 
     WCache * _cache;
 

@@ -16,6 +16,8 @@ HEADERS += $$SK_GUI/media/WBackendNet.h \
            $$SK_GUI/media/WLibraryFolderRelated_p.h \
            $$SK_GUI/media/WPlaylist.h \
            $$SK_GUI/media/WPlaylist_p.h \
+           $$SK_GUI/media/WAccountPush.h \
+           $$SK_GUI/media/WAccountPush_p.h \
            $$SK_GUI/media/WLoaderPlaylist.h \
            $$SK_GUI/media/WLoaderPlaylist_p.h \
            $$SK_GUI/media/WLoaderSuggest.h \
@@ -73,6 +75,7 @@ SOURCES += $$SK_GUI/media/WBackendNet.cpp \
            $$SK_GUI/media/WLibraryFolder.cpp \
            $$SK_GUI/media/WLibraryFolderRelated.cpp \
            $$SK_GUI/media/WPlaylist.cpp \
+           $$SK_GUI/media/WAccountPush.cpp \
            $$SK_GUI/media/WPlaylist_patch.cpp \
            $$SK_GUI/media/WLoaderPlaylist.cpp \
            $$SK_GUI/media/WLoaderSuggest.cpp \

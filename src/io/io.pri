@@ -17,6 +17,8 @@ HEADERS += $$SK_CORE/io/WAbstractLoader.h \
            $$SK_CORE/io/WYamlReader.h \
            $$SK_GUI/io/WBackendLoader.h \
            $$SK_GUI/io/WBackendLoader_p.h \
+           $$SK_GUI/io/WLoaderAccount.h \
+           $$SK_GUI/io/WLoaderAccount_p.h \
            $$SK_BARCODE/io/WBarcodeWriter.h \
            $$SK_BARCODE/io/WBarcodeReader.h \
            $$SK_BARCODE/io/WLoaderBarcode.h \
@@ -39,6 +41,7 @@ SOURCES += $$SK_CORE/io/WAbstractLoader.cpp \
            $$SK_CORE/io/WUnzipper.cpp \
            $$SK_CORE/io/WYamlReader.cpp \
            $$SK_GUI/io/WBackendLoader.cpp \
+           $$SK_GUI/io/WLoaderAccount.cpp \
            $$SK_BARCODE/io/WBarcodeWriter.cpp \
            $$SK_BARCODE/io/WBarcodeReader.cpp \
            $$SK_BARCODE/io/WLoaderBarcode.cpp \

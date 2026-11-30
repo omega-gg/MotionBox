@@ -29,7 +29,24 @@ Item
     // Settings
     //---------------------------------------------------------------------------------------------
 
-    height: buttonLogout.y + buttonLogout.height
+    height: buttonMonkey.y + buttonMonkey.height
+
+    //---------------------------------------------------------------------------------------------
+    // Functions
+    //---------------------------------------------------------------------------------------------
+    // Private
+
+    // NOTE: The history is fetched through the account, the title names the playlist.
+    function pBrowse(title, app)
+    {
+        var url = "account:history_urls?title=" + encodeURIComponent(title);
+
+        if (app) url += "&p_app=" + app;
+
+        panelAccount.collapse();
+
+        panelBrowse.browse(url);
+    }
 
     //---------------------------------------------------------------------------------------------
     // Children
@@ -77,5 +94,47 @@ Item
         text: qsTr("Logout")
 
         onClicked: account.logout()
+    }
+
+    BarSettings
+    {
+        id: barHistory
+
+        anchors.top: buttonLogout.bottom
+
+        text: qsTr("History")
+    }
+
+    ButtonActionFull
+    {
+        id: buttonAll
+
+        anchors.top: barHistory.bottom
+
+        text: qsTr("All tracks")
+
+        onClicked: pBrowse(text, "")
+    }
+
+    ButtonActionFull
+    {
+        id: buttonBox
+
+        anchors.top: buttonAll.bottom
+
+        text: qsTr("MotionBox tracks")
+
+        onClicked: pBrowse(text, "motionbox")
+    }
+
+    ButtonActionFull
+    {
+        id: buttonMonkey
+
+        anchors.top: buttonBox.bottom
+
+        text: qsTr("MotionMonkey tracks")
+
+        onClicked: pBrowse(text, "motionmonkey")
     }
 }

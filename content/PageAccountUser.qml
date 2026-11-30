@@ -29,7 +29,7 @@ Item
     // Settings
     //---------------------------------------------------------------------------------------------
 
-    height: buttonMonkey.y + buttonMonkey.height
+    height: buttonLogout.y + buttonLogout.height
 
     //---------------------------------------------------------------------------------------------
     // Functions
@@ -64,43 +64,9 @@ Item
 
     BarSettings
     {
-        id: bar
-
-        anchors.top: label.bottom
-
-        text: qsTr("Account")
-    }
-
-    ButtonActionFull
-    {
-        id: buttonPage
-
-        anchors.top: bar.bottom
-
-        icon          : st.icon16x16_external
-        iconSourceSize: st.size16x16
-
-        text: qsTr("Account page")
-
-        onClicked: gui.openUrl(pageAccount.urlAccount)
-    }
-
-    ButtonActionFull
-    {
-        id: buttonLogout
-
-        anchors.top: buttonPage.bottom
-
-        text: qsTr("Logout")
-
-        onClicked: account.logout()
-    }
-
-    BarSettings
-    {
         id: barHistory
 
-        anchors.top: buttonLogout.bottom
+        anchors.top: label.bottom
 
         text: qsTr("History")
     }
@@ -136,5 +102,39 @@ Item
         text: qsTr("MotionMonkey tracks")
 
         onClicked: pBrowse(text, "motionmonkey")
+    }
+
+    BarSettings
+    {
+        id: bar
+
+        anchors.top: buttonMonkey.bottom
+
+        text: qsTr("Account")
+    }
+
+    ButtonActionFull
+    {
+        id: buttonPage
+
+        anchors.top: bar.bottom
+
+        icon          : st.icon16x16_external
+        iconSourceSize: st.size16x16
+
+        text: qsTr("Account page")
+
+        onClicked: gui.openUrl(pageAccount.urlAccount)
+    }
+
+    ButtonActionFull
+    {
+        id: buttonLogout
+
+        anchors.top: buttonPage.bottom
+
+        text: qsTr("Logout")
+
+        onClicked: account.logout()
     }
 }

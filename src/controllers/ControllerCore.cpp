@@ -68,6 +68,7 @@
 #include <WLoaderDownloads>
 #include <WLoaderAccount>
 #include <WAccountPush>
+#include <WAccountList>
 #include <WHookOutputBarcode>
 #include <WHookTorrent>
 #include <WDownloadHookTorrent>
@@ -153,9 +154,10 @@ static const QString PATH_BACKEND = "../../backend";
 
 ControllerCore::ControllerCore() : WController()
 {
-    _online  = NULL;
-    _account = NULL;
-    _push    = NULL;
+    _online   = NULL;
+    _account  = NULL;
+    _push     = NULL;
+    _accounts = NULL;
 
     _cache = NULL;
 
@@ -667,6 +669,11 @@ ControllerCore::ControllerCore() : WController()
 
     _account->load();
 
+    // NOTE: The other accounts are listed from the backends once the index is loaded.
+    _accounts = new WAccountList(this);
+
+    _accounts->addAccount("monkeyplus", _account);
+
     //---------------------------------------------------------------------------------------------
     // QML
 
@@ -678,8 +685,8 @@ ControllerCore::ControllerCore() : WController()
     wControllerDeclarative->setContextProperty("controllerNetwork",  wControllerNetwork);
     wControllerDeclarative->setContextProperty("controllerPlaylist", wControllerPlaylist);
 
-    wControllerDeclarative->setContextProperty("online",  _online);
-    wControllerDeclarative->setContextProperty("account", _account);
+    wControllerDeclarative->setContextProperty("online",   _online);
+    wControllerDeclarative->setContextProperty("accounts", _accounts);
 
     //---------------------------------------------------------------------------------------------
 
@@ -1488,6 +1495,8 @@ void ControllerCore::onIndexLoaded()
             this,      SLOT(resetBackends()));
 #else
     _index->update();
+
+    _accounts->load(_index->getAccountIds());
 #endif
 }
 
@@ -1511,6 +1520,9 @@ void ControllerCore::onUpdated()
          _backends->setCurrentIndex(0);
     }
     else _backends->setCurrentIndex(index);
+
+    // NOTE: The new index can declare other accounts.
+    _accounts->load(_index->getAccountIds());
 }
 
 void ControllerCore::onReload()
@@ -1524,6 +1536,9 @@ void ControllerCore::onReload()
     _index->reloadBackends();
 
     WBackendUniversal::clearCache();
+
+    // NOTE: The accounts load their backends once the local ones are copied.
+    _accounts->load(_index->getAccountIds());
 }
 
 void ControllerCore::onBackendUpdated(const QString & id)

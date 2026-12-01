@@ -56,6 +56,7 @@ class WLoaderRecent;
 class WLoaderTracks;
 class WLoaderDownloads;
 class WAccountPush;
+class WAccountList;
 class WBackendIndex;
 class WBackendNet;
 class WLibraryFolderRelated;
@@ -328,6 +329,7 @@ private: // Variables
 
     WAccount     * _account;
     WAccountPush * _push;
+    WAccountList * _accounts;
 
     WCache * _cache;
 

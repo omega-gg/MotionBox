@@ -40,6 +40,9 @@ ComponentLibraryItem
     // NOTE: This is required for the onPSourceChanged event.
     property string pSource: source
 
+    // NOTE: The duration comes with the loaded track, after the source.
+    property int pState: loadState
+
     //---------------------------------------------------------------------------------------------
     // Settings
     //---------------------------------------------------------------------------------------------
@@ -109,6 +112,7 @@ ComponentLibraryItem
     /* QML_EVENT */ onDoubleClicked: function(mouse) { pDoubleClicked(mouse) }
 
     onPSourceChanged: pUpdateTime()
+    onPStateChanged : pUpdateTime()
 
     //---------------------------------------------------------------------------------------------
     // Functions

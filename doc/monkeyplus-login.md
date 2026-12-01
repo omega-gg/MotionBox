@@ -112,11 +112,11 @@ button sits behind a `Loader`.
   - `PanelSettings`, `PanelSubtitles`, `PanelOutput` and `PanelDownloads` collapse it in
     their own `expose()`.
 - **`content/PageAccount.qml`** (`id: pageAccount`): holds `urlAccount`
-  (`https://get.omega.gg/monkeyplus`), which the loaded pages read as
-  `pageAccount.urlAccount`. Then a `BarTitle` "MonkeyPlus", followed by a `Loader` whose
-  source is bound to `account.isConnected`. The content swaps by itself on login and logout,
-  and only the visible page is ever created.
-- **`content/PageAccountLogin.qml`:**
+  (`https://get.omega.gg/monkeyplus`), which the loaded pages read as `pageAccount.urlAccount`,
+  and a `Loader` whose source is bound to `account.isConnected`. The content swaps by itself
+  on login and logout, and only the visible page is ever created.
+- **`content/PageAccountLogin.qml`:** a `BarTitle` "MonkeyPlus" on top (logged out only; the
+  connected page starts with the email label), then:
   - `LineEditLabel` fields "Email" and "Password" (`echoMode: TextInput.Password`), as in
     `PageSettingsProxy`.
   - One row under the password field: a `ButtonCheckLabel` "Stay connected" (checked by

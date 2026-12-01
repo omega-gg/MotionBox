@@ -47,10 +47,11 @@ Principles:
     - It bumps `seen_at`.
     - It upserts the row for the device's `app`, setting `url` and `played_at = now()`.
     - It prunes that user and app to the newest 500 rows.
-  - `history_urls(p_app text default null) returns setof text`, `stable` so it can be called
-    with GET. It returns the URLs, `distinct on (key)` with the latest `played_at`, across both
-    apps when `p_app` is null, newest first, `limit 500`. It is not called `history`, so it
-    doesn't share its name with the table.
+  - `history_urls(p_app text default null) returns table (url text)`, `stable` so it can be
+    called with GET. It returns `[{ "url": … }]`, which the backend script reads with
+    `JSON_EXTRACT`, like `tmdb.vbml`. The URLs come `distinct on (key)` with the latest
+    `played_at`, across both apps when `p_app` is null, newest first, `limit 500`. It is not
+    called `history`, so it doesn't share its name with the table.
   - An unknown device raises `errcode = 'PT404'`, which PostgREST turns into HTTP 404, the
     status `WAccountPush` registers again on. `P0002` comes back as a 500.
 - Applied to the live project with the Management API
@@ -62,18 +63,14 @@ Principles:
   - `QNetworkReply * get(url)` and `post(url, json)`, built with the existing `getRequest()`.
   - A token refresh timer at `expires_in - 60 s` (`grant_type=refresh_token`), so pushes keep
     working past one hour.
-- **`account:` URLs:**
-  - `WBackendNetQuery::TypeAccount` and `WControllerPlaylist::urlIsAccount()`.
-  - `applySourceFolder` and `applySourcePlaylist` send them to the loader registered for that
-    type, like the `vbml:` branch.
-- **New `WLoaderAccount`** (SkGui `io/`, shaped like `WLoaderVbml`). The constructor takes
-  `(account, url)`, so it has no properties:
-  - `account:<path>` becomes `account->get(url + "/" + path)`.
-  - A request error goes to `setError`, and the playlist stays empty.
-  - The returned JSON array of URLs becomes the minimal VBML playlist: `title:` taken from the
-    URL's `title` item, then `tracks: |` with one URL per line.
-  - Sky then creates the tracks and loads their titles and covers lazily, like any playlist of
-    sources.
+- **`WBackendNetQuery::TypeAccount`:** a backend script that sets `SET type "account"` gets
+  that query type (`WBackendUniversal::getTypeQuery`).
+- **New `WLoaderAccount`** (SkGui `io/`, shaped like `WLoaderVbml`, constructor
+  `(account)`): pure transport. It fetches the query URL with `WAccount::get()` (the `apikey`
+  and bearer headers) and returns the bytes. A request error goes to `setError`.
+- A first version used a custom `account:history_urls?title=…` scheme. `WLoaderAccount` built
+  the VBML in C++, and `WControllerPlaylist` had its own `account:` branches. It was replaced by
+  a backend so the history uses the same `vbml:run` path as `tmdb`, and it needs less Sky code.
 - **New `WAccountPush`** (SkGui `media/`):
   - The constructor takes `(account, playlist, app, urlDevice, urlPush)`, and a `playlist()`
     getter lets the owner `tryDelete()` it, like the feed loaders' `history()`.
@@ -88,19 +85,31 @@ Principles:
 ## 3. MotionBox
 - **`src/*/*.pri`:** add the new Sky files.
 - **`ControllerCore`:**
-  - A `CORE_ACCOUNT` constant holds the Supabase base URL, used for auth, the loader and the
-    RPCs.
-  - Register `WLoaderAccount` (`account`, and `url` = the Supabase `rest/v1/rpc` base).
+  - A `CORE_ACCOUNT` constant holds the Supabase base URL, used for auth and the push RPCs.
+  - Register `WLoaderAccount(_account)` for `TypeAccount`.
   - `onConnected()` creates `_push` on the "tracks" feed when the account connects, and
     releases it when it disconnects. `onFeedUpdated` calls it again, in case the feed is
     created after the connection.
   - Configure `app = "motionbox"` and the two RPC URLs.
-- **`content/PageAccountUser.qml`:** a `BarSettings` "History" and three `ButtonActionFull`
-  buttons calling
-  `pBrowse(text, app)`. It builds
-  `"account:history_urls?title=" + encodeURIComponent(title)` (plus `&p_app=…`), collapses the
-  account panel and calls `panelBrowse.browse(url)`. That is not `gui.browse()`, which starts
-  playing the result when something is already playing.
+- **`content/PageAccountUser.qml`:** a `BarSettings` "History", a full-width `ButtonPush`
+  "Show Tracks" for all tracks (`pBrowse("all")`), then `ButtonPushLeft` "MotionBox" and
+  `ButtonPushRight` "MotionMonkey" sharing the width half and half
+  (`pBrowse("motionbox" | "motionmonkey")`). `pBrowse` collapses the account
+  panel and calls `panelBrowse.browse("vbml:run?backend=monkeyplus&method=view&q=" + app)`.
+  That is not `gui.browse()`, which starts playing the result when something is already
+  playing.
+
+## 3b. Backend (`C:/dev/workspace/backend`)
+- **`monkeyplus.vbml`** (title "Monkey+", id `monkeyplus`):
+  - `CREATE_QUERY` turns `method=view` and `q` into
+    `…/rest/v1/rpc/history_urls[?p_app=…]` with `SET type "account"`. The title goes in
+    `queryData`.
+  - `EXTRACT_PLAYLIST` sets the title and appends one track per `url`.
+- **`index.vbml` / `indexLite.vbml`:** registered in `backends:` only, not in the
+  `backend_track` / `backend_search` lists, so it is routable but stays out of the Backends
+  panel, like `opensubtitles`. Index version bumped.
+- **Ids:** `monkeyplus` stays the id everywhere (URLs, backend, slug, database). "Monkey+" is
+  only a display title: a `+` in a query string is often read as a space.
 - MotionMonkey wiring comes later, with `app = "motionmonkey"`.
 
 ## 4. Docs and commits
@@ -120,3 +129,20 @@ No test suite for now.
   - "MotionBox tracks" lists both, newest first;
   - the paused one resumes at its time;
   - the local Tracks feed is unchanged.
+
+## History list loading speed
+- History lists hold plain URLs, so every track loads its title and cover from its source. For
+  YouTube, `youtube.vbml` `QUERY_TRACK` sets `delay`, which spaces the queries per host
+  (`WControllerDownload::checkDelay`). At 1000 ms a list filled in at about one track per
+  second, so it went down to 200 ms (backend `youtube.vbml` 1.0.135), about five per second.
+- `WBackendNetQuery::maxHost` (3 by default, `WBackendNet.cpp`) was not the bottleneck: the
+  delay paces the requests before the concurrency limit is reached.
+- If 429 "Too Many Requests" come back, raise the delay again. The other option is a local
+  lookup: the history fills title, cover and duration for the URLs already in the local Tracks
+  feed (`indexFromSource(url, true)`).
+
+## Progress bar on loaded tracks
+- `ComponentTrack` draws the `#t` progress from the track duration. It used to update only on a
+  source change, so tracks that arrive as bare URLs (history lists) never showed it: their
+  duration comes later, when the track loads. It now also updates on `loadState`
+  (`pState`), which covers any playlist of plain URLs.

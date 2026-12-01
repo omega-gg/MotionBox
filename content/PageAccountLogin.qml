@@ -63,13 +63,32 @@ Item
     // Children
     //---------------------------------------------------------------------------------------------
 
+    BarTitle
+    {
+        id: bar
+
+        anchors.left : parent.left
+        anchors.right: parent.right
+
+        height: st.dp32 + borderSizeHeight
+
+        borderTop: 0
+
+        BarTitleText
+        {
+            anchors.fill: parent
+
+            text: qsTr("MonkeyPlus")
+        }
+    }
+
     LineEditLabel
     {
         id: editEmail
 
         anchors.left : parent.left
         anchors.right: parent.right
-        anchors.top  : parent.top
+        anchors.top  : bar.bottom
 
         anchors.margins: st.dp8
 

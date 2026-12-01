@@ -36,16 +36,11 @@ Item
     //---------------------------------------------------------------------------------------------
     // Private
 
-    // NOTE: The history is fetched through the account, the title names the playlist.
-    function pBrowse(title, app)
+    function pBrowse(app)
     {
-        var url = "account:history_urls?title=" + encodeURIComponent(title);
-
-        if (app) url += "&p_app=" + app;
-
         panelAccount.collapse();
 
-        panelBrowse.browse(url);
+        panelBrowse.browse("vbml:run?backend=monkeyplus&method=view&q=" + app);
     }
 
     //---------------------------------------------------------------------------------------------
@@ -71,44 +66,55 @@ Item
         text: qsTr("History")
     }
 
-    ButtonActionFull
+    ButtonPush
     {
         id: buttonAll
 
-        anchors.top: barHistory.bottom
+        anchors.left : parent.left
+        anchors.right: parent.right
+        anchors.top  : barHistory.bottom
 
-        text: qsTr("All tracks")
+        anchors.margins: st.dp8
 
-        onClicked: pBrowse(text, "")
+        text: qsTr("Show Tracks")
+
+        onClicked: pBrowse("all")
     }
 
-    ButtonActionFull
+    ButtonPushLeft
     {
         id: buttonBox
 
-        anchors.top: buttonAll.bottom
+        anchors.left: buttonAll.left
+        anchors.top : buttonAll.bottom
 
-        text: qsTr("MotionBox tracks")
+        anchors.topMargin: st.dp8
 
-        onClicked: pBrowse(text, "motionbox")
+        width: Math.round(buttonAll.width / 2)
+
+        text: "MotionBox"
+
+        onClicked: pBrowse("motionbox")
     }
 
-    ButtonActionFull
+    ButtonPushRight
     {
-        id: buttonMonkey
+        anchors.left : buttonBox.right
+        anchors.right: buttonAll.right
+        anchors.top  : buttonBox.top
 
-        anchors.top: buttonBox.bottom
+        text: "MotionMonkey"
 
-        text: qsTr("MotionMonkey tracks")
-
-        onClicked: pBrowse(text, "motionmonkey")
+        onClicked: pBrowse("motionmonkey")
     }
 
     BarSettings
     {
         id: bar
 
-        anchors.top: buttonMonkey.bottom
+        anchors.top: buttonBox.bottom
+
+        anchors.topMargin: st.dp8
 
         text: qsTr("Account")
     }

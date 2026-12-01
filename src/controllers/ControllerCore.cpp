@@ -659,10 +659,9 @@ ControllerCore::ControllerCore() : WController()
 
     _account->setUrlCheck("https://get.omega.gg/api/monkeyplus/access");
 
-    // NOTE: The history playlists are fetched through the account.
+    // NOTE: The backend queries of type 'account' are fetched with the account headers.
     wControllerPlaylist->registerLoader(WBackendNetQuery::TypeAccount,
-                                        new WLoaderAccount(_account,
-                                                           CORE_ACCOUNT + "/rest/v1/rpc", this));
+                                        new WLoaderAccount(_account, this));
 
     connect(_account, SIGNAL(connectedChanged()), this, SLOT(onConnected()));
 

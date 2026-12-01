@@ -38,32 +38,11 @@ Item
 
     /* read */ property int contentWidth : (account.isConnected) ? st.dp240 : st.dp320
 
-    /* read */ property int contentHeight: bar.height
-                                           +
-                                           ((loader.item) ? loader.item.height : 0)
+    /* read */ property int contentHeight: (loader.item) ? loader.item.height : 0
 
     //---------------------------------------------------------------------------------------------
     // Children
     //---------------------------------------------------------------------------------------------
-
-    BarTitle
-    {
-        id: bar
-
-        anchors.left : parent.left
-        anchors.right: parent.right
-
-        height: st.dp32 + borderSizeHeight
-
-        borderTop: 0
-
-        BarTitleText
-        {
-            anchors.fill: parent
-
-            text: "MonkeyPlus"
-        }
-    }
 
     // NOTE: The page swaps by itself when the account connects or disconnects.
     Loader
@@ -72,7 +51,6 @@ Item
 
         anchors.left : parent.left
         anchors.right: parent.right
-        anchors.top  : bar.bottom
 
         source: (account.isConnected) ? "PageAccountUser.qml"
                                       : "PageAccountLogin.qml"

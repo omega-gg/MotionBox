@@ -313,6 +313,7 @@ $SkyComponents/SkyPopup.qml \
 $SkyComponents/SkyCheckBox.qml \
 $SkyComponents/LineEdit.qml \
 $SkyComponents/LineEditLabel.qml \
+$SkyComponents/LineEditCopy.qml \
 $SkyComponents/LineEditValue.qml \
 $SkyComponents/LineEditBox.qml \
 $SkyComponents/LineEditBoxClear.qml \

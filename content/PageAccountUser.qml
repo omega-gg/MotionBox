@@ -26,6 +26,14 @@ import Sky     1.0
 Item
 {
     //---------------------------------------------------------------------------------------------
+    // Properties
+    //---------------------------------------------------------------------------------------------
+
+    /* read */ property variant account: pageAccount.account
+
+    /* read */ property variant playlists: pageAccount.current.playlists
+
+    //---------------------------------------------------------------------------------------------
     // Settings
     //---------------------------------------------------------------------------------------------
 
@@ -36,11 +44,11 @@ Item
     //---------------------------------------------------------------------------------------------
     // Private
 
-    function pBrowse(app)
+    function pBrowse(source)
     {
         panelAccount.collapse();
 
-        panelBrowse.browse("vbml:run?backend=monkeyplus&method=view&q=" + app);
+        panelBrowse.browse(source);
     }
 
     //---------------------------------------------------------------------------------------------
@@ -54,67 +62,51 @@ Item
         anchors.left : parent.left
         anchors.right: parent.right
 
-        text: account.email
+        text: account.email || account.name || qsTr("Connected")
     }
 
     BarSettings
     {
-        id: barHistory
+        id: barPlaylists
 
         anchors.top: label.bottom
 
-        text: qsTr("History")
+        text: qsTr("Playlists")
     }
 
-    ButtonPush
+    Column
     {
-        id: buttonAll
+        id: column
 
         anchors.left : parent.left
         anchors.right: parent.right
-        anchors.top  : barHistory.bottom
+        anchors.top  : barPlaylists.bottom
 
-        anchors.margins: st.dp8
+        Repeater
+        {
+            // NOTE: We cap the playlists to keep the panel short.
+            model: Math.min(playlists.length, 8)
 
-        text: qsTr("Show Tracks")
+            // NOTE: The rows look like the feeds and playlists of the library.
+            ItemList
+            {
+                iconDefault: (playlists[index].feed) ? st.icon16x16_feed
+                                                     : st.icon16x16_playlist
 
-        onClicked: pBrowse("all")
-    }
+                iconDefaultSize: st.size16x16
 
-    ButtonPushLeft
-    {
-        id: buttonBox
+                text: playlists[index].title
 
-        anchors.left: buttonAll.left
-        anchors.top : buttonAll.bottom
-
-        anchors.topMargin: st.dp8
-
-        width: Math.round(buttonAll.width / 2)
-
-        text: "MotionBox"
-
-        onClicked: pBrowse("motionbox")
-    }
-
-    ButtonPushRight
-    {
-        anchors.left : buttonBox.right
-        anchors.right: buttonAll.right
-        anchors.top  : buttonBox.top
-
-        text: "MotionMonkey"
-
-        onClicked: pBrowse("motionmonkey")
+                onClicked: pBrowse(playlists[index].source)
+            }
+        }
     }
 
     BarSettings
     {
         id: bar
 
-        anchors.top: buttonBox.bottom
-
-        anchors.topMargin: st.dp8
+        anchors.top: column.bottom
 
         text: qsTr("Account")
     }

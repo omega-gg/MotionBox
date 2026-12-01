@@ -31,28 +31,68 @@ Item
     // Properties
     //---------------------------------------------------------------------------------------------
 
-    // NOTE: The loaded pages read this through the pageAccount id.
-    /* read */ property string urlAccount: "https://get.omega.gg/monkeyplus"
+    // NOTE: The loaded pages read these through the pageAccount id.
+
+    /* read */ property variant current: panelAccount.current
+
+    /* read */ property variant account: (current) ? current.account : null
+
+    /* read */ property string urlAccount: (current) ? current.url : ""
 
     // NOTE: We have to rely on these properties to avoid binding loops in BasePanelSettings.
 
-    /* read */ property int contentWidth : (account.isConnected) ? st.dp240 : st.dp320
+    /* read */ property int contentWidth: (account && account.isConnected) ? st.dp240
+                                                                           : st.dp320
 
-    /* read */ property int contentHeight: (loader.item) ? loader.item.height : 0
+    /* read */ property int contentHeight: (account) ? loader.height
+                                                     : label .height
+
+    //---------------------------------------------------------------------------------------------
+    // Functions
+    //---------------------------------------------------------------------------------------------
+    // Private
+
+    function pGetSource()
+    {
+        if (account == null) return "";
+
+        if (account.isConnected) return "PageAccountUser.qml";
+
+        // NOTE: A backend that scripts its login gives us a code to enter on its link page.
+        if (current.login) return "PageAccountDevice.qml";
+        else               return "PageAccountLogin.qml";
+    }
 
     //---------------------------------------------------------------------------------------------
     // Children
     //---------------------------------------------------------------------------------------------
 
-    // NOTE: The page swaps by itself when the account connects or disconnects.
-    Loader
+    LabelAction
     {
-        id: loader
+        id: label
 
         anchors.left : parent.left
         anchors.right: parent.right
 
-        source: (account.isConnected) ? "PageAccountUser.qml"
-                                      : "PageAccountLogin.qml"
+        visible: (account == null)
+
+        text: qsTr("No account available")
+    }
+
+    ScrollArea
+    {
+        anchors.fill: parent
+
+        contentHeight: loader.height
+
+        Loader
+        {
+            id: loader
+
+            anchors.left : parent.left
+            anchors.right: parent.right
+
+            source: pGetSource()
+        }
     }
 }

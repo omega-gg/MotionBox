@@ -223,6 +223,7 @@ AreaContextual
     {
         if      (panelSubtitles.visible) return panelSubtitles;
         else if (panelSettings.visible)  return panelSettings;
+        else if (panelAccount.visible)   return panelAccount;
         else                             return panelOutput;
     }
 

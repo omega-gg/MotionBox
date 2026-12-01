@@ -26,6 +26,12 @@ import Sky     1.0
 Item
 {
     //---------------------------------------------------------------------------------------------
+    // Properties
+    //---------------------------------------------------------------------------------------------
+
+    /* read */ property variant account: pageAccount.account
+
+    //---------------------------------------------------------------------------------------------
     // Settings
     //---------------------------------------------------------------------------------------------
 
@@ -63,32 +69,13 @@ Item
     // Children
     //---------------------------------------------------------------------------------------------
 
-    BarTitle
-    {
-        id: bar
-
-        anchors.left : parent.left
-        anchors.right: parent.right
-
-        height: st.dp32 + borderSizeHeight
-
-        borderTop: 0
-
-        BarTitleText
-        {
-            anchors.fill: parent
-
-            text: qsTr("MonkeyPlus")
-        }
-    }
-
     LineEditLabel
     {
         id: editEmail
 
         anchors.left : parent.left
         anchors.right: parent.right
-        anchors.top  : bar.bottom
+        anchors.top  : parent.top
 
         anchors.margins: st.dp8
 

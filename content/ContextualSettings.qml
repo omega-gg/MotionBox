@@ -55,7 +55,7 @@ BaseContextualList
 
             if (icon)
             {
-                 array.push({ "id": i, "title": data.title, "icon": icon,
+                 array.push({ "id": i, "type": data.type, "title": data.title, "icon": icon,
                               "iconSize": data.iconSize });
             }
             else array.push({ "id": i, "title": data.title });

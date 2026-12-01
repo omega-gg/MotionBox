@@ -324,6 +324,7 @@ OTHER_FILES += 3rdparty.sh \
                content/PageDownloads.qml \
                content/PageAccount.qml \
                content/PageAccountLogin.qml \
+               content/PageAccountDevice.qml \
                content/PageAccountUser.qml \
                content/PageAmbient.qml \
                content/BaseContextualList.qml \

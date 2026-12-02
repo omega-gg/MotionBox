@@ -65,7 +65,7 @@ BaseContextualList
         var array = [ { "id": 0, "icon": st.icon18x18_addIn, "iconSize": st.size18x18,
                         "title": qsTr("Add to ...") } ];
 
-        if (gui.listPlaylist == list || core.isHistory(list.playlist))
+        if (gui.listPlaylist == list || accounts.canRemove(list.playlist))
         {
             array.push({ "id": 1, "type": ContextualPage.ItemConfirm,
                          "title": qsTr("Remove") + " " + title });

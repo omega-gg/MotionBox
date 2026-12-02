@@ -154,10 +154,12 @@ No test suite for now.
   `WAccountPush` is a `WPlaylistWatcher`: `beginTracksRemove` reads the `cleanSource()` keys while
   the tracks still exist, and the tracks removed in a row go in a single post with its app.
 - The MonkeyPlus feeds opened in the browse panel (All, MotionBox, MotionMonkey) offer
-  "Remove Track", "Remove N Tracks" for a selection, and the Delete key
-  (`ControllerCore::isHistory`). `ListPlaylist.pRemove` calls
-  `ControllerCore::removeHistory`, which posts the keys with the feed label as the app, or no app
-  for 'all'. It is app-side like the MonkeyPlus login and push, other backends don't remove.
+  "Remove Track", "Remove N Tracks" for a selection, and the Delete key. It's generic: Sky's
+  `WAccountList::canRemove(playlist)` is true when the backend of an account playlist scripts a
+  `remove` method, and `ListPlaylist.pRemove` calls `WAccountList::removeTracks`. That runs
+  `createQuery("remove", label, keys)`, with the keys as a json list in 'q', through the account
+  loader, which posts the queries that have a body. `monkeyplus.vbml` posts them to
+  `history_remove` with the label as the app, or no app for 'all'.
 - The feed drops its last track before an insert when it's full (`addHistoryTrack`). That removal
   is not sent: `history_push` already trims the server beyond 500 per app. Mirroring it was a
   redundant request on every play, and wrong with several devices of one app, since the oldest

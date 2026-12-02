@@ -29,9 +29,6 @@
 #else
 #include <QQmlEngine>
 #endif
-#include <QJsonDocument>
-#include <QJsonObject>
-#include <QJsonArray>
 //#include <QNetworkDiskCache>
 #ifdef SK_DESKTOP
 #include <QFileDialog>
@@ -1155,31 +1152,6 @@ QObject * ControllerCore::download(const QVariantMap & track, int quality, bool 
     _local.setCache(false);
 }
 
-/* Q_INVOKABLE */ void ControllerCore::removeHistory(WPlaylist         * playlist,
-                                                     const QVariantList & indexes) const
-{
-    if (isHistory(playlist) == false) return;
-
-    QJsonArray keys;
-
-    foreach (const QVariant & index, indexes)
-    {
-        keys.append(WControllerPlaylist::cleanSource(playlist->trackSource(index.toInt())));
-    }
-
-    QJsonObject body;
-
-    body.insert("p_keys", keys);
-
-    QString app = WControllerNetwork::extractUrlValue(playlist->source(), "label");
-
-    // NOTE: The 'all' feed removes the tracks from every app.
-    if (app != "all") body.insert("p_app", app);
-
-    _account->post(CORE_ACCOUNT + "/rest/v1/rpc/history_remove",
-                   QJsonDocument(body).toJson(QJsonDocument::Compact));
-}
-
 //-------------------------------------------------------------------------------------------------
 // Static functions
 //-------------------------------------------------------------------------------------------------
@@ -1217,11 +1189,6 @@ QObject * ControllerCore::download(const QVariantMap & track, int quality, bool 
 {
     // NOTE: Sometimes we get a false positive with a large number.
     return (text.isEmpty() == false && text.at(0).isNumber() == false);
-}
-
-/* Q_INVOKABLE static */ bool ControllerCore::isHistory(WPlaylist * playlist)
-{
-    return (playlist && playlist->source().startsWith("vbml:run?backend=monkeyplus"));
 }
 
 /* Q_INVOKABLE static */ int ControllerCore::urlType(const QString & url)

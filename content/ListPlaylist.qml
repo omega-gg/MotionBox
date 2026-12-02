@@ -221,7 +221,7 @@ BaseList
         {
             event.accepted = true;
 
-            if (list != gui.listPlaylist && core.isHistory(playlist) == false) return;
+            if (list != gui.listPlaylist && accounts.canRemove(playlist) == false) return;
 
             index = indexFromIndex(playlist.lastSelected);
 
@@ -1178,7 +1178,7 @@ BaseList
             array.push(indexAt(indexes[i]));
         }
 
-        core.removeHistory(playlist, array);
+        accounts.removeTracks(playlist, array);
 
         if (animate)
         {

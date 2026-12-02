@@ -171,9 +171,6 @@ public: // Interface
 
     Q_INVOKABLE void clearCache();
 
-    // NOTE: Removes the tracks of a MonkeyPlus feed from the account history.
-    Q_INVOKABLE void removeHistory(WPlaylist * playlist, const QVariantList & indexes) const;
-
 public: // Static functions
     Q_INVOKABLE static void applyTorrentOptions(int connections,
                                                 int upload, int download, int cache);
@@ -184,8 +181,6 @@ public: // Static functions
 
     Q_INVOKABLE static bool checkUrl(const QString & text);
     Q_INVOKABLE static bool checkTag(const QString & text);
-
-    Q_INVOKABLE static bool isHistory(WPlaylist * playlist);
 
     Q_INVOKABLE static int urlType(const QString & url);
 

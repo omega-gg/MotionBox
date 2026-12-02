@@ -87,6 +87,10 @@ It is the TV device flow (OAuth 2.0 device grant, RFC 8628). It was checked live
     `account`.
   - `WBackendNetAccount` holds `account`, `error`, `next` and `expiry`.
 - **`WBackendIndex`:** `getAccountIds()` comes from `backends_account`.
+- **Removing from an account playlist:** a backend opts in by scripting a `remove` method in
+  `CREATE_QUERY` (MonkeyPlus does). `WAccountList::canRemove(playlist)` and
+  `removeTracks(playlist, indexes)` run it with the playlist label and the keys as a json list in
+  'q', and `WLoaderAccount` posts the account queries that have a body.
 - **`WAccountBackend`** (SkGui) drives the routines with no protocol knowledge:
   - **A run:** `createQuery(method)`, then `WControllerPlaylist::getDataQuery`, then
     `extractAccount`.
@@ -124,11 +128,14 @@ It is the TV device flow (OAuth 2.0 device grant, RFC 8628). It was checked live
   - exposes `current`, `account` and `urlAccount`;
   - scrolls in a `ScrollArea`;
   - loads `PageAccountUser`, `PageAccountDevice` (scripted login) or `PageAccountLogin`.
-- **`PageAccountLogin`** loses its "MonkeyPlus" title.
+- **`PageAccountLogin`** loses its "MonkeyPlus" title. While connecting, its fields and
+  "Stay connected" are disabled, the error label reads "Connecting..." and Connect becomes
+  "Cancel": `WAccount::logout()` aborts the login in flight.
 - **`PageAccountDevice`:**
   - "Connect", then the code in a read-only `LineEditCopy` with a "Copy" button;
   - "Open sign-in page", which opens `link`;
-  - while waiting, the button becomes "Cancel";
+  - while connecting or waiting for the code, the button becomes "Cancel" (`logout()`) and
+    "Stay connected" is disabled; the top label reads "Connecting..." until the code comes;
   - no "forgot my credentials": with a code sign-in there are none.
 - **`PageAccountUser`:** the email, or "Connected", then up to 8 Playlists rows, then the Account
   section.
@@ -180,5 +187,21 @@ It is the TV device flow (OAuth 2.0 device grant, RFC 8628). It was checked live
   Subscriptions", "MonkeyPlus - All Tracks") and their cover is the backend cover. A cover set by
   a script is used as is, unlike the `cover:` header which resolves `/cover/...` against the
   origin, so the scripts give the full URL.
+- **Pushing the playback to YouTube is blocked for now** (tested 2026-12-02):
+  - The history is written by the player's tracking pings: `videostatsPlaybackUrl` and
+    `videostatsWatchtimeUrl` with `cpn`, `cmt`, `st` and `et`, as in yt-dlp's `--mark-watched`.
+  - Their URLs have to come from a signed-in player request. With the TV token, the TVHTML5
+    `player` answers `UNPLAYABLE` "The page needs to be reloaded", even with the TV player
+    `signatureTimestamp` and the current client version. It's the same anonymously and with
+    yt-dlp's exact TV client (user agent, `X-YouTube-Client-*` headers, visitor id, versions
+    7.20260707 and 5.20260707), so the TV player now needs more than plain HTTP, likely an
+    attestation token. The web and mobile clients refuse the TV token.
+  - The URLs of an anonymous VISIONOS player are accepted (204) with the Bearer, but the history
+    doesn't change: they're not tied to the account. yt-dlp only marks watched with browser
+    cookies.
+  - So the sync is one way: we read the History with its resume points.
+- **One spacing for every row:** the `*Action` rows draw their box `st.dp4` inside the panel,
+  so two rows sit `st.dp8` apart. Line edits, check boxes and the Copy button use the same `st.dp4`
+  inset and `st.dp8` gaps, otherwise they look indented next to the labels and buttons.
 - **MonkeyPlus is always listed:** an account added by the app comes first, even when the index
   doesn't declare it. When the list is empty, the panel says "No account available".

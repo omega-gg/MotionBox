@@ -50,7 +50,7 @@ Item
 
     function pConnect()
     {
-        if (buttonConnect.enabled == false) return;
+        if (account.isLoading || buttonConnect.enabled == false) return;
 
         account.login(editEmail.editText, editPassword.editText, buttonRemember.checked);
     }
@@ -77,9 +77,11 @@ Item
         anchors.right: parent.right
         anchors.top  : parent.top
 
-        anchors.margins: st.dp8
+        anchors.margins: st.dp4
 
         labelWidth: editPassword.labelWidth
+
+        enabled: (account.isLoading == false)
 
         text: qsTr("Email")
 
@@ -96,6 +98,8 @@ Item
 
         anchors.topMargin: st.dp8
 
+        enabled: (account.isLoading == false)
+
         text: qsTr("Password")
 
         echoMode: TextInput.Password
@@ -111,6 +115,8 @@ Item
         anchors.top : editPassword.bottom
 
         anchors.topMargin: st.dp8
+
+        enabled: (account.isLoading == false)
 
         checked: true
 
@@ -143,7 +149,8 @@ Item
 
         visible: (text != "")
 
-        text: pGetError()
+        text: (account.isLoading) ? qsTr("Connecting...")
+                                  : pGetError()
     }
 
     ButtonPiano
@@ -160,12 +167,15 @@ Item
 
         borderTop: borderSize
 
-        enabled: (account.isLoading == false && editEmail   .editText != ""
-                                             && editPassword.editText != "")
+        enabled: (account.isLoading || (editEmail.editText != "" && editPassword.editText != ""))
 
-        text: (account.isLoading) ? qsTr("Connecting...")
+        text: (account.isLoading) ? qsTr("Cancel")
                                   : qsTr("Connect")
 
-        onClicked: pConnect()
+        onClicked:
+        {
+            if (account.isLoading) account.logout();
+            else                   pConnect();
+        }
     }
 }

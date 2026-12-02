@@ -63,8 +63,12 @@ Item
 
         LabelAction
         {
-            text: (code) ? qsTr("Enter this code on the sign-in page")
-                         : qsTr("Connect with a code on the sign-in page")
+            text:
+            {
+                if      (code)              return qsTr("Enter this code on the sign-in page");
+                else if (account.isLoading) return qsTr("Connecting...");
+                else                        return qsTr("Connect with a code on the sign-in page");
+            }
         }
 
         Item
@@ -72,7 +76,7 @@ Item
             anchors.left : parent.left
             anchors.right: parent.right
 
-            height: lineEdit.height + st.dp16
+            height: lineEdit.height + st.dp8
 
             visible: (code != "")
 
@@ -83,8 +87,8 @@ Item
                 anchors.left : parent.left
                 anchors.right: buttonCopy.left
 
-                anchors.leftMargin : st.dp8
-                anchors.rightMargin: st.dp8
+                anchors.leftMargin : st.dp4
+                anchors.rightMargin: st.dp4
 
                 anchors.verticalCenter: parent.verticalCenter
 
@@ -99,7 +103,7 @@ Item
                 anchors.top   : lineEdit.top
                 anchors.bottom: lineEdit.bottom
 
-                anchors.rightMargin: st.dp8
+                anchors.rightMargin: st.dp4
 
                 text: qsTr("Copy")
 
@@ -124,7 +128,7 @@ Item
             anchors.left : parent.left
             anchors.right: parent.right
 
-            height: buttonRemember.height + st.dp16
+            height: buttonRemember.height + st.dp8
 
             visible: (code == "")
 
@@ -134,9 +138,11 @@ Item
 
                 anchors.left: parent.left
 
-                anchors.leftMargin: st.dp8
+                anchors.leftMargin: st.dp4
 
                 anchors.verticalCenter: parent.verticalCenter
+
+                enabled: (account.isLoading == false)
 
                 checked: true
 
@@ -162,16 +168,13 @@ Item
 
         borderTop: borderSize
 
-        enabled: (code != "" || account.isLoading == false)
-
-        text: (code) ? qsTr("Cancel")
-                     : (account.isLoading) ? qsTr("Connecting...")
-                                           : qsTr("Connect")
+        text: (account.isLoading) ? qsTr("Cancel")
+                                  : qsTr("Connect")
 
         onClicked:
         {
-            if (code) account.logout();
-            else      account.login (buttonRemember.checked);
+            if (account.isLoading) account.logout();
+            else                   account.login (buttonRemember.checked);
         }
     }
 }

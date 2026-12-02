@@ -176,5 +176,9 @@ It is the TV device flow (OAuth 2.0 device grant, RFC 8628). It was checked live
   - A video watched in part has `watchEndpoint.startTimeSeconds` (and a
     `percentDurationWatched` overlay). The script appends it as `#t=<seconds>`, the fragment
     `WControllerPlaylist::extractTime` reads. A finished video has none and starts over.
+- **Account playlists show their backend:** their title starts with the backend name ("Youtube -
+  Subscriptions", "MonkeyPlus - All Tracks") and their cover is the backend cover. A cover set by
+  a script is used as is, unlike the `cover:` header which resolves `/cover/...` against the
+  origin, so the scripts give the full URL.
 - **MonkeyPlus is always listed:** an account added by the app comes first, even when the index
   doesn't declare it. When the list is empty, the panel says "No account available".

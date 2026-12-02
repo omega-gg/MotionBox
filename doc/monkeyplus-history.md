@@ -146,3 +146,21 @@ No test suite for now.
   source change, so tracks that arrive as bare URLs (history lists) never showed it: their
   duration comes later, when the track loads. It now also updates on `loadState`
   (`pState`), which covers any playlist of plain URLs.
+
+## Removing tracks
+- One RPC removes tracks: `history_remove(p_keys, p_app = null)`, for an app or for every app
+  (supabase migration `20261201000000_history_remove.sql`).
+- Removing tracks from the local Tracks feed removes them from the MonkeyPlus history of the app.
+  `WAccountPush` is a `WPlaylistWatcher`: `beginTracksRemove` reads the `cleanSource()` keys while
+  the tracks still exist, and the tracks removed in a row go in a single post with its app.
+- The MonkeyPlus feeds opened in the browse panel (All, MotionBox, MotionMonkey) offer
+  "Remove Track", "Remove N Tracks" for a selection, and the Delete key
+  (`ControllerCore::isHistory`). `ListPlaylist.pRemove` calls
+  `ControllerCore::removeHistory`, which posts the keys with the feed label as the app, or no app
+  for 'all'. It is app-side like the MonkeyPlus login and push, other backends don't remove.
+- The feed drops its last track before an insert when it's full (`addHistoryTrack`). That removal
+  is not sent: `history_push` already trims the server beyond 500 per app. Mirroring it was a
+  redundant request on every play, and wrong with several devices of one app, since the oldest
+  local track may have been played recently on another device.
+- Clearing the feed is not mirrored: a playlist also clears itself internally, which must not wipe
+  the server history.

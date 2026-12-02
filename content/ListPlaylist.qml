@@ -221,7 +221,7 @@ BaseList
         {
             event.accepted = true;
 
-            if (list != gui.listPlaylist) return;
+            if (list != gui.listPlaylist && core.isHistory(playlist) == false) return;
 
             index = indexFromIndex(playlist.lastSelected);
 
@@ -1171,17 +1171,20 @@ BaseList
 
         indexContextual = -1;
 
+        var array = new Array;
+
+        for (var i = 0; i < indexes.length; i++)
+        {
+            array.push(indexAt(indexes[i]));
+        }
+
+        core.removeHistory(playlist, array);
+
         if (animate)
         {
-            var array = new Array;
-
-            for (var i = 0; i < indexes.length; i++)
+            for (/* var */ i = 0; i < indexes.length; i++)
             {
-                var index = indexes[i];
-
-                array.push(indexAt(index));
-
-                var item = itemAt(index);
+                var item = itemAt(indexes[i]);
 
                 if (item) item.animateRemove();
             }
@@ -1190,17 +1193,7 @@ BaseList
 
             timer.start();
         }
-        else
-        {
-            /* var */ array = new Array;
-
-            for (/* var */ i = 0; i < indexes.length; i++)
-            {
-                array.push(indexAt(indexes[i]));
-            }
-
-            playlist.removeTracks(array);
-        }
+        else playlist.removeTracks(array);
     }
 
     function pProcessRemove(playlist)

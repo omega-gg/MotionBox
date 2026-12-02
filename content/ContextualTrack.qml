@@ -187,6 +187,10 @@ BaseContextualList
             array.push({ "id": 10, "title": qsTr("Set as Cover") },
                        { "id": 11, "title": qsTr("Remove Track") });
         }
+        else if (core.isHistory(playlist))
+        {
+            array.push({ "id": 11, "title": qsTr("Remove Track") });
+        }
 
         currentPage.values = array;
     }

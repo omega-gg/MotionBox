@@ -81,7 +81,7 @@ Item
 
         labelWidth: editPassword.labelWidth
 
-        enabled: (account.isLoading == false)
+        visible: (account.isLoading == false)
 
         text: qsTr("Email")
 
@@ -98,7 +98,7 @@ Item
 
         anchors.topMargin: st.dp8
 
-        enabled: (account.isLoading == false)
+        visible: (account.isLoading == false)
 
         text: qsTr("Password")
 
@@ -116,7 +116,7 @@ Item
 
         anchors.topMargin: st.dp8
 
-        enabled: (account.isLoading == false)
+        visible: (account.isLoading == false)
 
         checked: true
 
@@ -132,6 +132,8 @@ Item
 
         height: st.dp24
 
+        visible: (account.isLoading == false)
+
         verticalAlignment: Text.AlignVCenter
 
         text: qsTr("forgot my credentials")
@@ -145,7 +147,8 @@ Item
 
         anchors.left : parent.left
         anchors.right: parent.right
-        anchors.top  : buttonRemember.bottom
+        anchors.top: (account.isLoading) ? parent.top
+                                         : buttonRemember.bottom
 
         visible: (text != "")
 

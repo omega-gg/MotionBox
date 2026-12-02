@@ -130,7 +130,7 @@ Item
 
             height: buttonRemember.height + st.dp8
 
-            visible: (code == "")
+            visible: (account.isLoading == false)
 
             ButtonCheckLabel
             {
@@ -141,8 +141,6 @@ Item
                 anchors.leftMargin: st.dp4
 
                 anchors.verticalCenter: parent.verticalCenter
-
-                enabled: (account.isLoading == false)
 
                 checked: true
 

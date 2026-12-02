@@ -128,14 +128,15 @@ It is the TV device flow (OAuth 2.0 device grant, RFC 8628). It was checked live
   - exposes `current`, `account` and `urlAccount`;
   - scrolls in a `ScrollArea`;
   - loads `PageAccountUser`, `PageAccountDevice` (scripted login) or `PageAccountLogin`.
-- **`PageAccountLogin`** loses its "MonkeyPlus" title. While connecting, its fields and
-  "Stay connected" are disabled, the error label reads "Connecting..." and Connect becomes
-  "Cancel": `WAccount::logout()` aborts the login in flight.
+- **`PageAccountLogin`** loses its "MonkeyPlus" title. While connecting, its fields, "Stay
+  connected" and "forgot my credentials" are hidden, the error label moves to the top and reads
+  "Connecting...", and Connect becomes "Cancel": `WAccount::logout()` aborts the login in
+  flight.
 - **`PageAccountDevice`:**
   - "Connect", then the code in a read-only `LineEditCopy` with a "Copy" button;
   - "Open sign-in page", which opens `link`;
   - while connecting or waiting for the code, the button becomes "Cancel" (`logout()`) and
-    "Stay connected" is disabled; the top label reads "Connecting..." until the code comes;
+    "Stay connected" is hidden; the top label reads "Connecting..." until the code comes;
   - no "forgot my credentials": with a code sign-in there are none.
 - **`PageAccountUser`:** the email, or "Connected", then up to 8 Playlists rows, then the Account
   section.

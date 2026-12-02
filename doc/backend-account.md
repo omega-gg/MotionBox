@@ -203,5 +203,9 @@ It is the TV device flow (OAuth 2.0 device grant, RFC 8628). It was checked live
 - **One spacing for every row:** the `*Action` rows draw their box `st.dp4` inside the panel,
   so two rows sit `st.dp8` apart. Line edits, check boxes and the Copy button use the same `st.dp4`
   inset and `st.dp8` gaps, otherwise they look indented next to the labels and buttons.
+- **The list is filled locally:** `backendFromId` processes events, so a second `load()` queued
+  at startup (`onIndexLoaded`, then `onReload` or `onUpdated`) could run inside `onLoad`. The
+  inner run rebuilt the list and the outer one appended to it, listing every account twice.
+  `onLoad` now fills a local list and assigns it at the end.
 - **MonkeyPlus is always listed:** an account added by the app comes first, even when the index
   doesn't declare it. When the list is empty, the panel says "No account available".

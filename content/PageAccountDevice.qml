@@ -173,8 +173,11 @@ Item
 
         onClicked:
         {
-            if (account.isLoading) account.logout();
-            else                   account.login (buttonRemember.checked);
+            if (account.isLoading)
+            {
+                account.logout();
+            }
+            else account.login(buttonRemember.checked);
         }
     }
 }

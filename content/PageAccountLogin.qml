@@ -174,8 +174,11 @@ Item
 
         onClicked:
         {
-            if (account.isLoading) account.logout();
-            else                   pConnect();
+            if (account.isLoading)
+            {
+                account.logout();
+            }
+            else pConnect();
         }
     }
 }

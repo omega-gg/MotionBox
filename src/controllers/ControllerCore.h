@@ -327,9 +327,9 @@ private: // Variables
     DataLocal    _local;
     DataOnline * _online;
 
+    WAccountList * _accounts;
     WAccount     * _account;
     WAccountPush * _push;
-    WAccountList * _accounts;
 
     WCache * _cache;
 

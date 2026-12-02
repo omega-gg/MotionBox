@@ -154,10 +154,11 @@ static const QString PATH_BACKEND = "../../backend";
 
 ControllerCore::ControllerCore() : WController()
 {
-    _online   = NULL;
+    _online = NULL;
+
+    _accounts = NULL;
     _account  = NULL;
     _push     = NULL;
-    _accounts = NULL;
 
     _cache = NULL;
 

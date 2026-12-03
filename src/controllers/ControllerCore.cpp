@@ -1593,15 +1593,17 @@ void ControllerCore::onFeedChanged()
 
         QStringList hubs;
 
-        hubs.append("https://omega.gg/vox");
-        hubs.append("https://vox.omega.gg/w/9d5fYXTcjLHReVUQabKRwB"); // tmdb
-        hubs.append("https://vox.omega.gg/w/ora2wN4bVNfBbpHMHbrCrL"); // cinema
-        hubs.append("https://vox.omega.gg/w/1bygNVLjD7P5Ande3BKktN"); // twitch
-        hubs.append("https://vox.omega.gg/w/azQbNtC41sMW7RYge9qBrV"); // netflix
-        hubs.append("https://vox.omega.gg/w/u7LcNmoaU3AU82PBjFHG72"); // disney
-        hubs.append("https://vox.omega.gg/w/pAtEEiZ13ezKCcgEHnnXY1"); // apple
-        hubs.append("https://vox.omega.gg/w/aHy9qfys6ZHzWHVANxX7fp"); // max
-        hubs.append("https://vox.omega.gg/w/cZwGXA9WztBQX1npkRCnd3"); // blender
+        QString vox = "https://raw.githubusercontent.com/omega-gg/vox/refs/heads/master/";
+
+        hubs.append(vox + "vox.vbml");
+        hubs.append(vox + "hub/tmdb/tmdb.vbml");
+        hubs.append(vox + "hub/tmdb/hub/cinema/cinema.vbml");
+        hubs.append(vox + "hub/twitch/twitch.vbml");
+        hubs.append(vox + "hub/tmdb/hub/netflix/netflix.vbml");
+        hubs.append(vox + "hub/tmdb/hub/disney/disney.vbml");
+        hubs.append(vox + "hub/tmdb/hub/apple/apple.vbml");
+        hubs.append(vox + "hub/tmdb/hub/max/max.vbml");
+        hubs.append(vox + "hub/blender/blender.vbml");
 
         _loaderInteractive->setBaseUrls(hubs);
 

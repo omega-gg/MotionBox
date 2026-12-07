@@ -83,6 +83,8 @@ The file is written once the media has its final name:
 
 type: track
 
+fallback: https://...
+
 source: Big Buck Bunny.mp4
 
 title: Big Buck Bunny
@@ -98,6 +100,7 @@ date: ...
 
 - **No `origin`:** it would always play instead of the file. A track whose file is gone doesn't
   play.
+- **`fallback`:** the original url, for a reader of the file. The player doesn't read it.
 - **No `duration`:** the player gets it from the file. A `duration` would set where the source
   ends, and `toVbml` writes milliseconds where a bare number reads as seconds.
 - **Safe values:** a title starting with `#`, `|` or `>` is read as YAML structure and swallows the

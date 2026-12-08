@@ -9,9 +9,10 @@ playing. Each list is capped at 500 tracks and resumes at the last pushed positi
 Principles:
 - **Write-only aggregate.** Apps only push what they play. The local "Tracks" feed stays local
   and is never synced back. Lists are fetched when opened or reloaded, not in real time.
-- **Plain URLs, local intelligence.** Supabase stores only the source URL, with its `#t`, plus
-  the key the app computes with `WControllerPlaylist::cleanSource()`.
-  - The app resolves titles and covers from the URL like any source.
+- **Source, title and cover, local intelligence.** Supabase stores the source URL with its `#t`,
+  its title and cover, plus the key the app computes with `WControllerPlaylist::cleanSource()`.
+  - A list shows the titles and covers before its sources load. A local track keeps its title,
+    so "More like that" can find it online.
   - The server only stores, upserts, orders and caps what it is given.
 - **No duplicates.** There is one row per user, app and key. The last push wins: its URL (so its
   `#t`) and `played_at = now()`.
@@ -37,21 +38,26 @@ Principles:
 - **`history`:** `user_id uuid default auth.uid()`, `app text`, `key text`, `url text`,
   `played_at timestamptz default now()`, `primary key (user_id, app, key)`, and an index on
   `(user_id, played_at desc)`.
-- Both tables have owner-only RLS (`user_id = auth.uid()`).
+- Both tables have owner-only RLS (`user_id = auth.uid()`). Since MotionBox is open source, the
+  limits are enforced in the database (`20261208010000_history_limits.sql`): sizes, known apps,
+  and writes only through `history_device` and `history_push` (`security definer`), so the caps
+  can't be bypassed. See the supabase `implementation.md`.
 - **RPCs**, all `security invoker`:
   - `history_device(p_id uuid, p_app text, p_name text) returns uuid`. A known id bumps
     `seen_at`. Otherwise it inserts a new device, after deleting the oldest when the user
     already has 16.
-  - `history_push(p_device uuid, p_key text, p_url text)`.
+  - `history_push(p_device uuid, p_key text, p_url text, p_title text, p_cover text)`.
     - The device must exist for the caller, otherwise it raises and the app registers again.
     - It bumps `seen_at`.
-    - It upserts the row for the device's `app`, setting `url` and `played_at = now()`.
+    - It upserts the row for the device's `app`, setting `url`, `title`, `cover` and
+      `played_at = now()`.
     - It prunes that user and app to the newest 500 rows.
-  - `history_urls(p_app text default null) returns table (url text)`, `stable` so it can be
-    called with GET. It returns `[{ "url": … }]`, which the backend script reads with
-    `JSON_EXTRACT`, like `tmdb.vbml`. The URLs come `distinct on (key)` with the latest
-    `played_at`, across both apps when `p_app` is null, newest first, `limit 500`. It is not
-    called `history`, so it doesn't share its name with the table.
+  - `history_tracks(p_app text default null) returns table (url text, title text, cover
+    text)`, `stable` so it can be called with GET. It returns `[{ "url", "title", "cover" }]`,
+    which the backend script reads with `JSON_EXTRACT`, like `tmdb.vbml`. The tracks come
+    `distinct on (key)` with the latest `played_at`, across both apps when `p_app` is null,
+    newest first, `limit 500`. It is not called `history`, so it doesn't share its name with
+    the table.
   - An unknown device raises `errcode = 'PT404'`, which PostgREST turns into HTTP 404, the
     status `WAccountPush` registers again on. `P0002` comes back as a 500.
 - Applied to the live project with the Management API
@@ -102,9 +108,10 @@ Principles:
 ## 3b. Backend (`C:/dev/workspace/backend`)
 - **`monkeyplus.vbml`** (title "Monkey+", id `monkeyplus`):
   - `CREATE_QUERY` turns `method=view` and `q` into
-    `…/rest/v1/rpc/history_urls[?p_app=…]` with `SET type "account"`. The title goes in
+    `…/rest/v1/rpc/history_tracks[?p_app=…]` with `SET type "account"`. The title goes in
     `queryData`.
-  - `EXTRACT_PLAYLIST` sets the title and appends one track per `url`.
+  - `EXTRACT_PLAYLIST` sets the title and appends one track per row, with its `url`, `title`
+    and `cover`.
 - **`index.vbml` / `indexLite.vbml`:** registered in `backends:` only, not in the
   `backend_track` / `backend_search` lists, so it is routable but stays out of the Backends
   panel, like `opensubtitles`. Index version bumped.
@@ -131,7 +138,7 @@ No test suite for now.
   - the local Tracks feed is unchanged.
 
 ## History list loading speed
-- History lists hold plain URLs, so every track loads its title and cover from its source. For
+- Every track of a history list loads its source. The pushed title and cover show first. For
   YouTube, `youtube.vbml` `QUERY_TRACK` sets `delay`, which spaces the queries per host
   (`WControllerDownload::checkDelay`). At 1000 ms a list filled in at about one track per
   second, so it went down to 200 ms (backend `youtube.vbml` 1.0.135), about five per second.

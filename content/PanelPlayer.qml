@@ -42,6 +42,9 @@ Item
 
     property variant pPosition
 
+    // NOTE: The speed before a hold on the forward area, 0 when there is none.
+    property real pSpeed: 0
+
     property bool pAudio: (player.output == AbstractBackend.OutputAudio
                            ||
                            player.outputActive == AbstractBackend.OutputAudio
@@ -270,6 +273,9 @@ Item
 //#DESKTOP
     function pCheckAreaHover()
     {
+        // NOTE: The forward area stays hovered while it's held.
+        if (pSpeed) return;
+
         if (areaBackward.visible == false || scanner.isHovered)
         {
             areaBackward.hovered = false;
@@ -370,6 +376,31 @@ Item
             }
 
             /* QML_EVENT */ onDoubleClicked: function(mouse) { pPlayerDoubleClicked(mouse); }
+
+            // NOTE: Holding the forward area plays twice as fast until the release.
+            /* QML_EVENT */ onPressAndHold: function(mouse)
+            {
+                if ((mouse.button & Qt.LeftButton) == 0
+                    ||
+                    areaForward.visible == false || scanner.isHovered) return;
+
+                var position = pGetPosition();
+
+                if (pCheckArea(position.x, position.y) != 2) return;
+
+                pSpeed = player.speed;
+
+                player.speed = pSpeed * 2;
+            }
+
+            onPressedChanged:
+            {
+                if (pressed || pSpeed == 0) return;
+
+                player.speed = pSpeed;
+
+                pSpeed = 0;
+            }
         }
 
         Player
@@ -475,7 +506,8 @@ Item
 
             width: pAreaWidth
 
-            visible: areaBackward.visible
+            // NOTE: The cursor hides while we hold still.
+            visible: (areaBackward.visible || pSpeed)
 
             interactive: false
 

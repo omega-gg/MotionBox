@@ -44,6 +44,7 @@ deployMacOS()
           imageformats \
           tls \
           multimedia \
+          webview \
           QtQuick \
           QtQml \
           QtMultimedia \
@@ -240,6 +241,7 @@ if [ $os = "windows" ]; then
         else
             mkdir -p $deploy/tls
             mkdir -p $deploy/multimedia
+            mkdir -p $deploy/webview
 
             mkdir -p $deploy/QtQml/WorkerScript
         fi
@@ -273,6 +275,7 @@ if [ $os = "windows" ]; then
         else
             cp "$path/$QtX"Core5Compat.dll $deploy
             cp "$path/$QtX"QmlMeta.dll     $deploy
+            cp "$path/$QtX"WebView*.dll    $deploy
         fi
 
         if [ -f "$path/$QtX"QmlModels.dll ]; then
@@ -295,6 +298,13 @@ if [ $os = "windows" ]; then
             cp "$path"/tls/qschannelbackend.dll $deploy/tls
 
             cp "$path"/multimedia/ffmpegmediaplugin.dll $deploy/multimedia
+
+            cp "$path"/webview/qtwebview_webview2.dll $deploy/webview
+
+            if [ $compiler = "mingw" ]; then
+
+                cp "$path"/WebView2Loader.dll $deploy
+            fi
         fi
 
         cp "$path"/$QtQuick/qtquick2plugin.dll $deploy/$QtQuick
@@ -307,6 +317,8 @@ if [ $os = "windows" ]; then
 
             cp "$path"/QtQml/WorkerScript/workerscriptplugin.dll $deploy/QtQml/WorkerScript
             cp "$path"/QtQml/WorkerScript/qmldir                 $deploy/QtQml/WorkerScript
+
+            cp -r "$path"/QtWebView $deploy
         fi
     fi
 
@@ -325,6 +337,7 @@ elif [ $1 = "macOS" ]; then
         else
             mkdir -p $deploy/tls
             mkdir -p $deploy/multimedia
+            mkdir -p $deploy/webview
 
             mkdir -p $deploy/QtQml/WorkerScript
         fi
@@ -353,6 +366,7 @@ elif [ $1 = "macOS" ]; then
         else
             cp "$path"/QtCore5Compat.dylib $deploy
             cp "$path"/QtQmlMeta.dylib     $deploy
+            cp "$path"/QtWebView*.dylib    $deploy
         fi
 
         if [ -f "$path"/QtQmlModels.dylib ]; then
@@ -375,6 +389,8 @@ elif [ $1 = "macOS" ]; then
             cp "$path"/tls/libqsecuretransportbackend.dylib $deploy/tls
 
             cp "$path"/multimedia/libffmpegmediaplugin.dylib $deploy/multimedia
+
+            cp "$path"/webview/libqtwebview_darwin.dylib $deploy/webview
         fi
 
         cp "$path"/$QtQuick/libqtquick2plugin.dylib $deploy/$QtQuick
@@ -387,6 +403,8 @@ elif [ $1 = "macOS" ]; then
 
             cp "$path"/QtQml/WorkerScript/libworkerscriptplugin.dylib $deploy/QtQml/WorkerScript
             cp "$path"/QtQml/WorkerScript/qmldir                      $deploy/QtQml/WorkerScript
+
+            cp -r "$path"/QtWebView $deploy
         fi
     fi
 
@@ -425,6 +443,7 @@ elif [ $1 = "linux" ]; then
         else
             mkdir -p $deploy/tls
             mkdir -p $deploy/multimedia
+            mkdir -p $deploy/webview
 
             mkdir -p $deploy/QtQml/WorkerScript
         fi
@@ -466,6 +485,13 @@ elif [ $1 = "linux" ]; then
         else
             cp "$path/lib$QtX"Core5Compat.so.$qx $deploy
             cp "$path/lib$QtX"QmlMeta.so.$qx     $deploy
+            cp "$path/lib$QtX"Positioning.so.$qx $deploy
+            cp "$path/lib$QtX"Web*.so.$qx        $deploy
+
+            # NOTE: Required for the webview.
+            cp -r "$path"/resources $deploy
+
+            cp "$path"/QtWebEngineProcess* $deploy
         fi
 
         if [ -f "$path/lib$QtX"QmlModels.so.$qx ]; then
@@ -491,6 +517,8 @@ elif [ $1 = "linux" ]; then
             cp "$path"/tls/libqopensslbackend.so $deploy/tls
 
             cp "$path"/multimedia/libffmpegmediaplugin.so $deploy/multimedia
+
+            cp "$path"/webview/libqtwebview_webengine.so $deploy/webview
         fi
 
         cp "$path"/xcbglintegrations/libqxcb-egl-integration.so $deploy/xcbglintegrations
@@ -506,6 +534,10 @@ elif [ $1 = "linux" ]; then
 
             cp "$path"/QtQml/WorkerScript/libworkerscriptplugin.so $deploy/QtQml/WorkerScript
             cp "$path"/QtQml/WorkerScript/qmldir                   $deploy/QtQml/WorkerScript
+
+            cp -r "$path"/QtWebView    $deploy
+            cp -r "$path"/QtWebEngine  $deploy
+            cp -r "$path"/QtWebChannel $deploy
         fi
     fi
 fi

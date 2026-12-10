@@ -60,7 +60,7 @@
 #include <WLoaderNetwork>
 #include <WLoaderVbml>
 #include <WLoaderBarcode>
-//#include <WLoaderWeb>
+#include <WLoaderWeb>
 #include <WLoaderTorrent>
 #include <WLoaderSuggest>
 #include <WLoaderRecent>
@@ -515,14 +515,12 @@ ControllerCore::ControllerCore() : WController()
 
     _diskCache->setCacheDirectory(_path + "/cache/web");*/
 
+#ifndef SK_NO_LOADERWEB
     //---------------------------------------------------------------------------------------------
     // LoaderWeb
 
-    /*_loaderWeb = new WLoaderWeb(this);
-
-    _loaderWeb->setCache(_diskCache);
-
-    wControllerPlaylist->registerLoader(WBackendNetQuery::TypeWeb, _loaderWeb);*/
+    wControllerPlaylist->registerLoader(WBackendNetQuery::TypeWeb, new WLoaderWeb(this));
+#endif
 
     //---------------------------------------------------------------------------------------------
     // LoaderVbml

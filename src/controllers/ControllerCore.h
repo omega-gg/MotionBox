@@ -50,7 +50,6 @@ class WWindow;
 class WCache;
 class WAccount;
 class WLoaderNetwork;
-class WLoaderWeb;
 class WLoaderSuggest;
 class WLoaderRecent;
 class WLoaderTracks;
@@ -361,7 +360,6 @@ private: // Variables
     WPlaylist * _playlistTrack;
 
     WLoaderNetwork * _loaderMedia;
-    //WLoaderWeb     * _loaderWeb;
 
     WLoaderSuggest   * _loaderSuggest;
     WLoaderRecent    * _loaderRecent;

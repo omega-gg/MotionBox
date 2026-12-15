@@ -419,7 +419,16 @@ ControllerCore::ControllerCore() : WController()
 {
     if (argc < 2) return;
 
-    _argument = QString(argv[1]);
+    for (int i = 1; i < argc; i++)
+    {
+        QString string = argv[i];
+
+        if (string.startsWith("--index="))
+        {
+            _urlIndex = string.mid(8);
+        }
+        else _argument = string;
+    }
 }
 
 #endif
@@ -834,7 +843,7 @@ QObject * ControllerCore::download(const QVariantMap & track, int quality, bool 
 
 /* Q_INVOKABLE */ void ControllerCore::updateBackends() const
 {
-    if (_index == NULL) return;
+    if (_index == NULL || _urlIndex.isEmpty() == false) return;
 
     _index->update();
 }
@@ -1336,11 +1345,15 @@ void ControllerCore::createBrowse() const
 
 void ControllerCore::createIndex()
 {
+    if (_urlIndex.isEmpty())
+    {
 #ifdef SK_NO_TORRENT
-    _index = new WBackendIndex(WControllerFile::fileUrl(_path + "/backend/indexLite.vbml"));
+        _index = new WBackendIndex(WControllerFile::fileUrl(_path + "/backend/indexLite.vbml"));
 #else
-    _index = new WBackendIndex(WControllerFile::fileUrl(_path + "/backend/index.vbml"));
+        _index = new WBackendIndex(WControllerFile::fileUrl(_path + "/backend/index.vbml"));
 #endif
+    }
+    else _index = new WBackendIndex(_urlIndex);
 
     connect(_index, SIGNAL(loaded()), this, SLOT(onIndexLoaded()));
 
@@ -1493,7 +1506,8 @@ void ControllerCore::onIndexLoaded()
     connect(&_watcher, SIGNAL(foldersModified(const QString &, const QStringList &)),
             this,      SLOT(resetBackends()));
 #else
-    _index->update();
+    // NOTE: The '--index' url does not support updates.
+    if (_urlIndex.isEmpty()) _index->update();
 
     _accounts->load(_index->getAccountIds());
 #endif

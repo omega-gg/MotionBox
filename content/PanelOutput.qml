@@ -41,8 +41,7 @@ PanelSettingsAction
 
     titles: [ qsTr("Output"), qsTr("Settings"), qsTr("Advanced") ]
 
-    // NOTE: For now we only have settings for the VBML output.
-    button.enabled: hasSettings
+    button.visible: false
 
     //---------------------------------------------------------------------------------------------
     // Events
@@ -112,6 +111,38 @@ PanelSettingsAction
         interval: st.pageOutput_interval
 
         onTriggered: player.scanOutput = false
+    }
+
+    ButtonPianoIcon
+    {
+        id: buttonBack
+
+        anchors.left: parent.left
+        anchors.top : parent.top
+
+        width : st.dp32
+        height: st.dp32
+
+        borderRight: borderSize
+
+        visible: (currentIndex != 0)
+
+        icon          : st.icon16x16_goBackward
+        iconSourceSize: st.size16x16
+
+        onClicked: selectTab(currentIndex - 1)
+    }
+
+    BarTitleText
+    {
+        anchors.left: (buttonBack.visible) ? buttonBack.right
+                                           : parent.left
+
+        anchors.top: parent.top
+
+        height: st.dp32
+
+        text: getTitle()
     }
 
     ButtonPianoIcon

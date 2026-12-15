@@ -34,6 +34,10 @@ ButtonPianoFull
 
     borderBottom: borderSize
 
+    acceptedButtons: Qt.NoButton
+
+    hoverEnabled: false
+
     highlighted: true
 
     text: (player.outputName) ? player.outputName

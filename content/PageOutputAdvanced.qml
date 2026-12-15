@@ -72,8 +72,6 @@ ColumnScroll
         borderBottom: (buttonClear.visible || buttonStartup.visible || buttonShutdown.visible)
                       ? borderSize
                       : 0
-
-        onClicked: panelOutput.selectTab(1)
     }
 
     ButtonAction

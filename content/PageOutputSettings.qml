@@ -91,7 +91,7 @@ ColumnScroll
     // Children
     //---------------------------------------------------------------------------------------------
 
-    ButtonOutput { onClicked: panelOutput.selectTab(0) }
+    ButtonOutput {}
 
     ButtonActionFull
     {
@@ -119,6 +119,9 @@ ColumnScroll
     SliderWide
     {
         id: sliderVolume
+
+        anchors.leftMargin : st.dp4
+        anchors.rightMargin: st.dp4
 
         value: pOutput.volume
 

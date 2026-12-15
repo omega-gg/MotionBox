@@ -38,7 +38,7 @@ Item
     // Settings
     //---------------------------------------------------------------------------------------------
 
-    height: buttonConnect.y + buttonConnect.height
+    height: buttonConnect.y + buttonConnect.height + st.dp4
 
     //---------------------------------------------------------------------------------------------
     // Functions
@@ -67,7 +67,7 @@ Item
             {
                 if      (code)              return qsTr("Enter this code on the sign-in page");
                 else if (account.isLoading) return qsTr("Connecting...");
-                else                        return qsTr("Connect with a code on the sign-in page");
+                else                        return qsTr("Connect with an online code");
             }
         }
 
@@ -156,7 +156,7 @@ Item
         }
     }
 
-    ButtonPiano
+    ButtonPush
     {
         id: buttonConnect
 
@@ -164,7 +164,7 @@ Item
         anchors.right: parent.right
         anchors.top  : column.bottom
 
-        borderTop: borderSize
+        anchors.margins: st.dp4
 
         text: (account.isLoading) ? qsTr("Cancel")
                                   : qsTr("Connect")

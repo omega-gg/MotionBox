@@ -23,7 +23,7 @@
 import QtQuick 1.0
 import Sky     1.0
 
-Item
+ColumnScroll
 {
     id: pageAccount
 
@@ -108,30 +108,19 @@ Item
 
         anchors.left : parent.left
         anchors.right: parent.right
-        anchors.top  : bar.bottom
 
         visible: (account == null)
 
         text: qsTr("No account available")
     }
 
-    ScrollArea
+    Loader
     {
-        anchors.left  : parent.left
-        anchors.right : parent.right
-        anchors.top   : bar.bottom
-        anchors.bottom: parent.bottom
+        id: loader
 
-        contentHeight: loader.height
+        anchors.left : parent.left
+        anchors.right: parent.right
 
-        Loader
-        {
-            id: loader
-
-            anchors.left : parent.left
-            anchors.right: parent.right
-
-            source: pGetSource()
-        }
+        source: pGetSource()
     }
 }

@@ -35,7 +35,7 @@ Item
     // Settings
     //---------------------------------------------------------------------------------------------
 
-    height: buttonConnect.y + buttonConnect.height
+    height: buttonConnect.y + buttonConnect.height + st.dp4
 
     //---------------------------------------------------------------------------------------------
     // Keys
@@ -107,24 +107,10 @@ Item
         KeyNavigation.backtab: editEmail
     }
 
-    ButtonCheckLabel
-    {
-        id: buttonRemember
-
-        anchors.left: editPassword.left
-        anchors.top : editPassword.bottom
-
-        anchors.topMargin: st.dp8
-
-        visible: (account.isLoading == false)
-
-        checked: true
-
-        text: qsTr("Stay connected")
-    }
-
     TextLink
     {
+        id: textLink
+
         anchors.right: editPassword.right
         anchors.top  : editPassword.bottom
 
@@ -139,6 +125,20 @@ Item
         text: qsTr("forgot my credentials")
 
         onClicked: gui.openUrl(pageAccount.urlAccount)
+    }
+
+    ButtonCheckLabel
+    {
+        id: buttonRemember
+
+        anchors.left: editPassword.left
+        anchors.top : textLink.bottom
+
+        visible: (account.isLoading == false)
+
+        checked: true
+
+        text: qsTr("Stay connected")
     }
 
     LabelAction
@@ -156,19 +156,17 @@ Item
                                   : pGetError()
     }
 
-    ButtonPiano
+    ButtonPush
     {
         id: buttonConnect
 
-        anchors.left : parent.left
-        anchors.right: parent.right
+        anchors.left : editPassword.left
+        anchors.right: editPassword.right
 
         anchors.top: (labelError.visible) ? labelError.bottom
                                           : buttonRemember.bottom
 
         anchors.topMargin: (labelError.visible) ? 0 : st.dp8
-
-        borderTop: borderSize
 
         enabled: (account.isLoading || (editEmail.editText != "" && editPassword.editText != ""))
 

@@ -41,11 +41,10 @@ Item
 
     // NOTE: We have to rely on these properties to avoid binding loops in BasePanelSettings.
 
-    /* read */ property int contentWidth: (account && account.isConnected) ? st.dp240
-                                                                           : st.dp320
+    /* read */ property int contentWidth: st.dp240
 
-    /* read */ property int contentHeight: (account) ? loader.height
-                                                     : label .height
+    /* read */ property int contentHeight: bar.height + ((account) ? loader.height
+                                                                   : label .height)
 
     //---------------------------------------------------------------------------------------------
     // Functions
@@ -67,12 +66,49 @@ Item
     // Children
     //---------------------------------------------------------------------------------------------
 
+    BarTitle
+    {
+        id: bar
+
+        anchors.left : parent.left
+        anchors.right: parent.right
+
+        borderTop: 0
+
+        Icon
+        {
+            id: itemIcon
+
+            anchors.left: parent.left
+
+            anchors.verticalCenter: parent.verticalCenter
+
+            sourceSize: st.size32x32
+
+            source: (current) ? current.cover : ""
+
+            // NOTE: The backend cover keeps its colors.
+            enableFilter: false
+        }
+
+        BarTitleText
+        {
+            anchors.left  : itemIcon.right
+            anchors.right : parent.right
+            anchors.top   : parent.top
+            anchors.bottom: parent.bottom
+
+            text: (current) ? current.title : qsTr("Account")
+        }
+    }
+
     LabelAction
     {
         id: label
 
         anchors.left : parent.left
         anchors.right: parent.right
+        anchors.top  : bar.bottom
 
         visible: (account == null)
 
@@ -81,7 +117,10 @@ Item
 
     ScrollArea
     {
-        anchors.fill: parent
+        anchors.left  : parent.left
+        anchors.right : parent.right
+        anchors.top   : bar.bottom
+        anchors.bottom: parent.bottom
 
         contentHeight: loader.height
 

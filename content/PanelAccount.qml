@@ -23,15 +23,13 @@
 import QtQuick 1.0
 import Sky     1.0
 
-BasePanelSettings
+PanelSettingsSplit
 {
     //---------------------------------------------------------------------------------------------
     // Properties
     //---------------------------------------------------------------------------------------------
 
-    property int indexAccount: 0
-
-    /* read */ property variant current: accounts.accounts[indexAccount]
+    /* read */ property variant current: accounts.accounts[currentIndex]
 
     //---------------------------------------------------------------------------------------------
     // Settings
@@ -42,21 +40,48 @@ BasePanelSettings
     borderTop   : 0
     borderBottom: borderSize
 
-    loader: loader
+    minimumHeight: st.dp256
 
     sources: [ Qt.resolvedUrl("PageAccount.qml") ]
 
     //---------------------------------------------------------------------------------------------
-    // Events
+    // Connections
     //---------------------------------------------------------------------------------------------
 
-    // NOTE: The menu is no longer aligned when the page changes, so we hide it.
-    onHeightChanged: if (areaContextual.item == button) areaContextual.hidePanels()
+    Connections
+    {
+        target: accounts
+
+        /* QML_CONNECTION */ function onAccountsChanged()
+        {
+            loadSettings();
+        }
+    }
 
     //---------------------------------------------------------------------------------------------
     // Functions
     //---------------------------------------------------------------------------------------------
     // BasePanelSettings reimplementation
+
+    function selectTab(index)
+    {
+        if (loader.isAnimated || currentIndex == index) return;
+
+        // NOTE: The accounts share the same page, so we wipe it on the new account.
+        loader.init();
+
+        pAnimate = true;
+
+        if (currentIndex < index)
+        {
+             loader.startLeft();
+        }
+        else loader.startRight();
+
+        currentIndex = index;
+
+        pAnimate = false;
+    }
 
     function expose()
     {
@@ -97,75 +122,9 @@ BasePanelSettings
         {
             var item = list[i];
 
-            // NOTE: The backend cover fills the row height on the left.
-            if (item.cover)
-            {
-                settings.push({ "type": ContextualPage.ItemCover, "title": item.title,
-                                "icon": item.cover,
-                                "iconSize": Qt.size(st.contextualItem_height,
-                                                    st.contextualItem_height) });
-            }
-            else settings.push({ "title": item.title });
+            settings.push({ "title": item.title, "cover": item.cover });
         }
 
         return settings;
-    }
-
-    //---------------------------------------------------------------------------------------------
-    // Children
-    //---------------------------------------------------------------------------------------------
-
-    BarTitle
-    {
-        id: bar
-
-        anchors.left : parent.left
-        anchors.right: parent.right
-
-        height: st.dp32 + borderSizeHeight
-
-        borderTop: 0
-
-        ButtonSettingsAction
-        {
-            id: button
-
-            width: st.dp128
-
-            spacing: padding
-
-            icon          : (current) ? current.cover : ""
-            iconSourceSize: st.size32x32
-
-            // NOTE: The backend cover keeps its colors.
-            enableFilter: false
-
-            text: (current) ? current.title : qsTr("Account")
-
-            settings: getSettings()
-
-            currentIndex: indexAccount
-
-            font.pixelSize: st.dp14
-
-            //-------------------------------------------------------------------------------------
-            // ButtonSettingsAction events
-
-            function onSelect(index)
-            {
-                indexAccount = index;
-            }
-        }
-    }
-
-    // NOTE: The page is only created the first time the panel is exposed.
-    Loader
-    {
-        id: loader
-
-        anchors.left  : parent.left
-        anchors.right : parent.right
-        anchors.top   : bar.bottom
-        anchors.bottom: parent.bottom
     }
 }

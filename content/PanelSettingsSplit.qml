@@ -28,6 +28,12 @@ BasePanelSettings
     id: panelSettingsSplit
 
     //---------------------------------------------------------------------------------------------
+    // Properties
+    //---------------------------------------------------------------------------------------------
+
+    property int minimumHeight: st.dp320
+
+    //---------------------------------------------------------------------------------------------
     // Aliases
     //---------------------------------------------------------------------------------------------
 
@@ -43,8 +49,16 @@ BasePanelSettings
     // Events
     //---------------------------------------------------------------------------------------------
 
-    Component.onCompleted:
+    Component.onCompleted: loadSettings()
+
+    //---------------------------------------------------------------------------------------------
+    // Functions
+    //---------------------------------------------------------------------------------------------
+
+    function loadSettings()
     {
+        model.clear();
+
         var settings = getSettings();
 
 //#QT_4
@@ -59,8 +73,6 @@ BasePanelSettings
 //#END
     }
 
-    //---------------------------------------------------------------------------------------------
-    // Functions
     //---------------------------------------------------------------------------------------------
     // BasePanelSettings reimplementation
 
@@ -87,7 +99,7 @@ BasePanelSettings
         }
         else size = Math.min(loader.y + borderSizeHeight, gui.panelHeight);
 
-        return Math.max(size, Math.max(st.dp320, list.count * list.itemSize - st.border_size)
+        return Math.max(size, Math.max(minimumHeight, list.count * list.itemSize - st.border_size)
                               + borderSizeHeight);
     }
 
@@ -125,9 +137,18 @@ BasePanelSettings
 
         model: ListModel { id: model }
 
-        delegate: ComponentList
+        delegate: ComponentListFull
         {
+            // NOTE: A setting can have a cover that fills the row height and keeps its colors.
+            icon: (typeof cover != "undefined") ? cover : ""
+
             text: title
+
+            itemText.anchors.leftMargin: (itemIcon.width) ? itemIcon.width + st.dp8 : st.dp8
+
+            itemIcon.sourceSize: Qt.size(background.height, background.height)
+
+            itemIcon.enableFilter: false
 
             function onPress()
             {

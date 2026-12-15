@@ -80,7 +80,7 @@ BasePanelSettings
         }
     }
 
-    LoaderSlide
+    LoaderWipe
     {
         id: loader
 

@@ -91,6 +91,8 @@ Item
 
         width: st.dp34
 
+        visible: hasMessage
+
         icon: online.messageIcon
 
         iconDefault   : st.icon20x20_love

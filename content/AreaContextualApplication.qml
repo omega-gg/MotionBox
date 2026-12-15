@@ -242,6 +242,9 @@ AreaContextual
         minimumWidth : ((pIsList) ? st.dp160 : st.dp192) + borderSizeWidth
         minimumHeight: st.list_itemHeight
 
+        // NOTE: The panel stays above the barControls.
+        bottomMargin: (barControls.visible) ? barControls.height : 0
+
         preferredHeight: area.contentHeight + borderSizeHeight + area.anchors.topMargin
                          +
                          area.anchors.bottomMargin

@@ -1979,6 +1979,15 @@ Item
         return true;
     }
 
+    function addToHistory(source)
+    {
+        pCreatePlaylists();
+
+        addHistoryTrack(source);
+
+        popup.showText(qsTr("Track added to Tracks"));
+    }
+
     function addHistoryTrack(source)
     {
         if (source == "") return;

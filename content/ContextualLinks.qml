@@ -29,5 +29,7 @@ BaseContextualLinks
     // Settings
     //---------------------------------------------------------------------------------------------
 
+    title: qsTr("Sources")
+
     delegate: ButtonWideSource {}
 }

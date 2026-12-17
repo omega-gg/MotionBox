@@ -122,11 +122,11 @@ AreaContextual
                                  marginY);
     }
 
-    function showPanelVideo(source, button)
+    function showPanelVideo(track, button)
     {
         item = button;
 
-        pLoad(7).load(gui.applyTime(source));
+        pLoad(8).loadTrack(track);
 
         // NOTE: We align with the setting the button belongs to, like the mode panel.
         showPanelPositionMargins(panelContextual, button, Sk.BottomLeftCorner, -(button.x),
@@ -138,11 +138,7 @@ AreaContextual
 
     function showPanelLinks(source)
     {
-        var links = pLoad(7);
-
-        links.title = qsTr("Sources");
-
-        links.load(source);
+        pLoad(7).load(source);
     }
 
     function showPanelDownload(track)

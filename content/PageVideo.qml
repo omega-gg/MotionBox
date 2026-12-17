@@ -337,15 +337,17 @@ ColumnScroll
         currentIndex: pQualityIndex(player.quality)
         activeIndex : pQualityIndex(player.qualityActive)
 
-        buttonIcon.enabled: (player.source)
+        buttonIcon.enabled: (player.source != ""
+                             &&
+                             areaContextual.checkDownload(playerTab.trackData))
 
         buttonIcon.checkable: true
         buttonIcon.checked  : (areaContextual.item == buttonIcon)
 
-        buttonIcon.icon          : st.icon16x16_list
+        buttonIcon.icon          : st.icon16x16_download
         buttonIcon.iconSourceSize: st.size16x16
 
-        buttonIcon.onPressed: areaContextual.showPanelVideo(player.source, buttonIcon)
+        buttonIcon.onPressed: areaContextual.showPanelVideo(playerTab.trackData, buttonIcon)
 
         function onSelect(index) { pQualitySelect(index) }
     }

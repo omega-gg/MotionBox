@@ -39,7 +39,7 @@ AreaContextual
     // 4: Browse
     // 5: Tag
     // 6: Mode
-    // 7: Links
+    // 7: Sources
     // 8: Download
     // 9: Settings
 
@@ -136,7 +136,7 @@ AreaContextual
     //---------------------------------------------------------------------------------------------
     // NOTE: These are called from a scenario, the panel stays where it is.
 
-    function showPanelLinks(source)
+    function showPanelSources(source)
     {
         pLoad(7).load(source);
     }
@@ -209,7 +209,7 @@ AreaContextual
         else if (currentId == 4) return "ContextualBrowse.qml";
         else if (currentId == 5) return "ContextualTag.qml";
         else if (currentId == 6) return "ContextualMode.qml";
-        else if (currentId == 7) return "ContextualLinks.qml";
+        else if (currentId == 7) return "ContextualSources.qml";
         else if (currentId == 8) return "ContextualDownload.qml";
         else if (currentId == 9) return "ContextualSettings.qml";
         else                     return "";

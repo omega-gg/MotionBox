@@ -87,7 +87,7 @@ BaseContextualList
         }
         else if (id == 6) // Sources
         {
-            areaContextual.showPanelLinks(pSource);
+            areaContextual.showPanelSources(pSource);
 
             return;
         }

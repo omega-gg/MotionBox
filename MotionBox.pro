@@ -337,7 +337,7 @@ OTHER_FILES += 3rdparty.sh \
                content/ContextualSettings.qml \
                content/ContextualMode.qml \
                content/BaseContextualLinks.qml \
-               content/ContextualLinks.qml \
+               content/ContextualSources.qml \
                content/ContextualDownload.qml \
                dist/MotionBox.rc \
                dist/script/start.sh \

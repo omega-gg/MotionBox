@@ -6,15 +6,15 @@
 
 F1: Toggle the Track Browser.
 
-F2: Toggle the Player Browser.
+F2: Toggle the Related Browser.
 
-F3: Toggle the Video Wall.
+F3: Toggle the expanded player.
 
-F4: Toggle the Related Browser.
+F4: Go to the current track.
 
 #
 
-F5: Go to the current track.
+F5: Toggle the VideoTag panel.
 
 F6: Toggle the subtitles panel.
 
@@ -34,11 +34,9 @@ F12: Toggle the track panel.
 
 #
 
-Ctrl + T: New video tab.
+Ctrl + W: Close the current track.
 
-Ctrl + W: Close the video tab.
-
-Ctrl + R: Refresh the Related Browser.
+Ctrl + R: Reset the backends.
 
 #
 
@@ -50,15 +48,11 @@ Ctrl + Q: Exit the application.
 
 #
 
-Ctrl + Alt + Left: Video tab previous track.
+Ctrl + Alt + Left: Previous track in the history.
 
-Ctrl + Alt + Right: Video tab next track.
+Ctrl + Alt + Right: Next track in the history.
 
 #
-
-Alt + Left: Previous video tab.
-
-Alt + Right: Next video tab.
 
 Alt + Return: Toggle full screen.
 

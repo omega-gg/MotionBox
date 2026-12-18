@@ -6,15 +6,15 @@
 
 F1: Basculer le Navigateur de Tracks.
 
-F2: Basculer le Navigateur Vidéo.
+F2: Basculer le Navigateur Relatif.
 
-F3: Basculer le Mur Vidéo.
+F3: Basculer le lecteur étendu.
 
-F4: Basculer le Navigateur Relatif.
+F4: Aller au track courant.
 
 #
 
-F5: Aller au track courant.
+F5: Basculer le panneau VideoTag.
 
 F6: Basculer le panneau des sous-titres.
 
@@ -34,11 +34,9 @@ F12: Basculer le panneau de tracks.
 
 #
 
-Ctrl + T: Nouvel onglet vidéo.
+Ctrl + W: Fermer le track courant.
 
-Ctrl + W: Fermer l'onglet vidéo.
-
-Ctrl + R: Rafraichir le Navigateur Relatif.
+Ctrl + R: Réinitialiser les backends.
 
 #
 
@@ -50,15 +48,11 @@ Ctrl + Q: Quitter l'application.
 
 #
 
-Ctrl + Alt + Gauche: Track précédent de l'onglet vidéo.
+Ctrl + Alt + Gauche: Track précédent de l'historique.
 
-Ctrl + Alt + Droite: Track suivant de l'onglet vidéo.
+Ctrl + Alt + Droite: Track suivant de l'historique.
 
 #
-
-Alt + Gauche: Onglet vidéo précédent.
-
-Alt + Droite: Onglet vidéo suivant.
 
 Alt + Entrée: Basculer le plein écran.
 

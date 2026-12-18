@@ -30,7 +30,7 @@ It supports [DuckDuckGo](https://en.wikipedia.org/wiki/DuckDuckGo),
             [PeerTube](https://en.wikipedia.org/wiki/PeerTube),
             [Last.fm](https://en.wikipedia.org/wiki/Lastfm) and
             [SoundCloud](https://en.wikipedia.org/wiki/SoundCloud).<br>
-All of this inside multiple tabs and without ever showing an ad.<br>
+All of this without ever showing an ad.<br>
 
 ## For Motion Freedom
 
@@ -42,7 +42,7 @@ All of this inside multiple tabs and without ever showing an ad.<br>
 
 MotionBox is built in C++ with [Sky kit](https://omega.gg/Sky/sources) on the [Qt framework](https://github.com/qtproject).<br>
 The GUI is powered by QML and rendered with OpenGL.<br>
-The video player is based on [VLC](https://github.com/videolan/vlc) and [libtorrent](https://en.wikipedia.org/wiki/libtorrent).<br>
+The video player is based on [FFmpeg](https://github.com/omega-gg/FFmpeg) and [libtorrent](https://en.wikipedia.org/wiki/libtorrent).<br>
 
 ## Platforms
 
@@ -55,7 +55,7 @@ The video player is based on [VLC](https://github.com/videolan/vlc) and [libtorr
 
 - [Sky](https://omega.gg/Sky/sources) latest version.
 - [Qt](https://download.qt.io/official_releases/qt) 4.8.0 / 5.5.0 or later.
-- [VLC](https://download.videolan.org/pub/videolan/vlc) 2.2.0 or later.
+- [FFmpeg](https://github.com/omega-gg/FFmpeg/releases) 9.0.3-2 or later.
 - [libtorrent](https://github.com/arvidn/libtorrent/releases) 1.1.0 or later.
 - [Boost](https://www.boost.org/users/download) 1.55.0 or later.
 - [OpenSSL](https://www.openssl.org/source) / [Win32OpenSSL](https://slproweb.com/products/Win32OpenSSL.html) 1.0.1 or later.

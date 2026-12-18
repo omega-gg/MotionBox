@@ -1,4 +1,4 @@
-# [MotionBox] 3.0.0-3
+# [MotionBox] 4.0.0-0
 
 ### english / [français](documents/fr/Readme.html)
 
@@ -28,7 +28,7 @@ MotionBox is built in C++ with [Sky kit] on the [Qt framework].
 
 The GUI is powered by [QML] and rendered with OpenGL.
 
-The video player is based on [VLC] and [libtorrent].
+The video player is based on [FFmpeg] and [libtorrent].
 
 
 # Credits
@@ -37,7 +37,7 @@ Code and Design: [Benjamin Arnaud](https://bunjee.me)
 
 Qt Framework: [Qt Project team](https://www.qt.io)
 
-VLC Video Engine: [VideoLAN organization](https://www.videolan.org)
+FFmpeg Video Engine: [FFmpeg team](https://ffmpeg.org)
 
 libtorrent Library: [Arvid Norberg](https://www.libtorrent.org)
 
@@ -95,7 +95,7 @@ Qt framework: [https://en.wikipedia.org/wiki/Qt_%28software%29][Qt framework]
 
 QML: [https://en.wikipedia.org/wiki/QML][QML]
 
-VLC media player: [https://en.wikipedia.org/wiki/VLC\_media\_player][VLC]
+FFmpeg: [https://en.wikipedia.org/wiki/FFmpeg][FFmpeg]
 
 libtorrent: [https://en.wikipedia.org/wiki/libtorrent][libtorrent]
 
@@ -105,7 +105,7 @@ libtorrent: [https://en.wikipedia.org/wiki/libtorrent][libtorrent]
 
 [QML]: https://en.wikipedia.org/wiki/QML
 
-[VLC]: https://en.wikipedia.org/wiki/VLC_media_player
+[FFmpeg]: https://en.wikipedia.org/wiki/FFmpeg
 
 [libtorrent]: https://en.wikipedia.org/wiki/libtorrent
 

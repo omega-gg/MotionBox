@@ -70,6 +70,9 @@ BasePanelSettings
 //#ELSE
         // NOTE: It's probably better to append everything at once.
         model.append(settings);
+
+        // NOTE: Clearing the model resets the currentIndex so we bind it again.
+        list.currentIndex = Qt.binding(function() { return panelSettingsSplit.currentIndex; });
 //#END
     }
 

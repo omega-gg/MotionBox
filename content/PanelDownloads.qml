@@ -78,6 +78,8 @@ BasePanelSettings
 
         if (download == null) return;
 
+        var title = st.getTrackTitle(track.title, track.state, track.source);
+
         download.progressChanged.connect(pUpdateProgress);
 
         download.ended.connect(function()
@@ -88,14 +90,14 @@ BasePanelSettings
 
             if (download.hasError)
             {
-                 popup.showText(qsTr("Failed to download: ") + track.title);
+                 popup.showText(qsTr("Failed to download: ") + title);
             }
             else popup.showText(qsTr("Download saved in: ") + controllerFile.pathDownloads());
         });
 
         // NOTE: The most recent download comes first.
         model.insert(0, { "download"    : download,
-                          "title"       : track.title,
+                          "title"       : title,
                           "cover"       : track.cover,
                           "receivedLast": 0,
                           "speed"       : 0 });

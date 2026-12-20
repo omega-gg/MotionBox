@@ -3540,7 +3540,7 @@ Item
         // NOTE: Wait for the icons to load.
         sk.wait(5000);
 
-        var index = currentPlaylist.indexFromSource("https://www.youtube.com/watch?v=fuib_97sWKw");
+        var index = currentPlaylist.indexFromSource("https://www.youtube.com/watch?v=oSX1FE9R7JI");
 
         // NOTE: We want to skip a few tracks.
         for (var i = 0; i < index; i++)
@@ -3554,6 +3554,9 @@ Item
         pSaveShot(path + "/MotionBoxB.png");
 
         showGrid(panelBrowse.listPlaylist, playlistBrowse, index);
+
+        // NOTE: Wait for the covers to load.
+        sk.wait(5000);
 
         pSaveShot(path + "/MotionBoxC.png");
 

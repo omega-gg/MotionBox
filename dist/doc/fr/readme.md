@@ -1,4 +1,4 @@
-# [MotionBox] 4.0.0-1
+# [MotionBox] 4.0.0-2
 
 ### [english](../../Readme.html) / français
 

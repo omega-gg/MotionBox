@@ -54,8 +54,9 @@ deployMacOS()
     -name "*.dylib" | while read -r plugin; do
 
         case "$plugin" in
-            */*/*/*) path="../../" ;;
-            *)       path="../"    ;;
+            */*/*/*) path="../../../" ;;
+            */*/*)   path="../../"    ;;
+            *)       path="../"       ;;
         esac
 
         installMacOS "$plugin" "$path"
@@ -391,6 +392,10 @@ elif [ $1 = "macOS" ]; then
             cp "$path"/tls/libqsecuretransportbackend.dylib $deploy/tls
 
             cp "$path"/multimedia/libffmpegmediaplugin.dylib $deploy/multimedia
+
+            # Qt FFmpeg
+            cp "$path"/libav*.dylib $deploy
+            cp "$path"/libsw*.dylib $deploy
 
             cp "$path"/webview/libqtwebview_darwin.dylib $deploy/webview
         fi

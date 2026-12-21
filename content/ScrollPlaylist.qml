@@ -89,7 +89,7 @@ ScrollArea
     // Settings
     //---------------------------------------------------------------------------------------------
 
-    contentHeight: (labelLoading.visible) ? list.height + labelLoading.height + st.dp16
+    contentHeight: (labelLoading.visible) ? list.height + labelLoading.height + st.dp32
                                           : list.height
 
     singleStep     : list.itemSize

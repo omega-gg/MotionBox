@@ -66,8 +66,7 @@ ScrollPlaylist
     // Settings
     //---------------------------------------------------------------------------------------------
 
-    contentHeight: (listCompletion.visible) ? listCompletion.y + listCompletion.height
-                                            : list.y + list.height
+    contentHeight: pGetHeight()
 
     dropEnabled: true
 
@@ -78,7 +77,7 @@ ScrollPlaylist
                   &&
                   itemNew.visible == false)
 
-    list.visible: (listCompletion.visible == false)
+    list.visible: (listBackends.visible == false && listCompletion.visible == false)
 
     list.anchors.top: itemNew.bottom
 
@@ -205,6 +204,9 @@ ScrollPlaylist
 
         scrollToTop();
 
+        listBackends.currentIndex =
+            backends.indexFromLabel(controllerPlaylist.backendSearchId());
+
         itemNew.visible = true;
 
         itemNew.setFocus();
@@ -268,15 +270,11 @@ ScrollPlaylist
         updateCurrentY();
     }
 
-    //---------------------------------------------------------------------------------------------
-
-    function pCreateItem()
+    function pGetHeight()
     {
-        if (button.visible)
-        {
-             core.loadTrack(playlist, button.text + " " + text);
-        }
-        else core.loadTrack(playlist, text);
+        if      (listBackends  .visible) return listBackends  .y + listBackends  .height;
+        else if (listCompletion.visible) return listCompletion.y + listCompletion.height;
+        else                             return list          .y + list          .height;
     }
 
     //---------------------------------------------------------------------------------------------
@@ -292,34 +290,47 @@ ScrollPlaylist
         onTriggered: pSetDropping(false)
     }
 
-    ButtonPianoFull
+    List
     {
-        id: button
+        id: listBackends
 
-        borderRight: borderSize
+        anchors.left : parent.left
+        anchors.right: parent.right
+        anchors.top  : itemNew.bottom
 
-        spacing: padding
+        // NOTE: The browser always comes first, we hide it behind the text edit.
+        anchors.topMargin: -itemSize
 
-        iconSourceSize: st.size32x32
+        scrollArea: scrollPlaylist
 
-        visible: false
+        visible: (isCreating && listCompletion.visible == false)
 
-        enableFilter: false
+        model: ModelLibraryFolder { folder: backends }
 
-        itemRight: itemNew
+        delegate: ComponentLibraryItem
+        {
+            isSelected: (index == listBackends.currentIndex)
 
-        font.pixelSize: st.barTitleText_pixelSize
+            isFocused: true
 
-        onPressed: visible = false
+            icon: cover
+
+            iconDefault    : st.icon16x16_feed
+            iconDefaultSize: st.size16x16
+
+            text: title
+
+            onPressed: listBackends.currentIndex = index
+        }
+
+        onCurrentIndexChanged: scrollToItem(currentIndex)
     }
 
     ItemNew
     {
         id: itemNew
 
-        anchors.left: (button.visible) ? button.right
-                                       : parent.left
-
+        anchors.left  : parent.left
         anchors.right : parent.right
         anchors.bottom: parent.top
 
@@ -396,7 +407,7 @@ ScrollPlaylist
             }
             else if (text != "")
             {
-                pCreateItem();
+                core.loadTrack(playlist, text, backends.itemLabel(listBackends.currentIndex));
 
                 text = "";
 
@@ -407,31 +418,15 @@ ScrollPlaylist
             else clear();
 
             isCreating = false;
-
-            button.text = "";
-
-            button.visible = false;
         }
 
         onTextChanged:
         {
-            if (pUpdateText) listCompletion.runCompletion(text);
+            if (pUpdateText == false) return;
 
-            if (button.visible) return;
+            scrollToTop();
 
-            var id = controllerPlaylist.backendIdFromText(text);
-
-            if (id == "") return;
-
-            button.icon = controllerPlaylist.backendCoverFromId(id);
-
-            button.text = id;
-
-            button.visible = true;
-
-            pUpdateText = true;
-
-            text = controllerPlaylist.queryFromText(text, id);
+            listCompletion.runCompletion(text);
         }
 
         function onKeyPressed(event)
@@ -439,6 +434,16 @@ ScrollPlaylist
             if (event.key == Qt.Key_Up)
             {
                 event.accepted = true;
+
+                if (text == "")
+                {
+                    if (listBackends.currentIndex > 1) listBackends.currentIndex--;
+
+                    // NOTE: We want the text edit to be visible on the first backend.
+                    if (listBackends.currentIndex == 1) scrollToTop();
+
+                    return;
+                }
 
                 listCompletion.selectPrevious();
 
@@ -450,6 +455,16 @@ ScrollPlaylist
             else if (event.key == Qt.Key_Down)
             {
                 event.accepted = true;
+
+                if (text == "")
+                {
+                    if (listBackends.currentIndex < listBackends.count - 1)
+                    {
+                        listBackends.currentIndex++;
+                    }
+
+                    return;
+                }
 
                 listCompletion.selectNext();
 
@@ -471,14 +486,6 @@ ScrollPlaylist
                 text = "";
 
                 window.clearFocus();
-            }
-            else if (event.key == Qt.Key_Backspace)
-            {
-                if (text != "" || button.visible == false) return;
-
-                event.accepted = true;
-
-                button.visible = false;
             }
         }
     }

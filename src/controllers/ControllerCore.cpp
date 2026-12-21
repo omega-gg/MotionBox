@@ -705,7 +705,8 @@ ControllerCore::ControllerCore() : WController()
     _local.save();
 }
 
-/* Q_INVOKABLE */ void ControllerCore::loadTrack(WPlaylist * playlist, const QString & text)
+/* Q_INVOKABLE */ void ControllerCore::loadTrack(WPlaylist * playlist, const QString & text,
+                                                                       const QString & backend)
 {
     Q_ASSERT(playlist);
 
@@ -716,17 +717,9 @@ ControllerCore::ControllerCore() : WController()
         return;
     }
 
-    QString id = wControllerPlaylist->backendIdFromText(text);
+    if (backend.isEmpty()) return;
 
-    if (id.isEmpty())
-    {
-        id = wControllerPlaylist->backendSearchId();
-
-        if (id.isEmpty()) return;
-
-        _query = text.trimmed();
-    }
-    else _query = WControllerPlaylist::queryFromText(text, id).trimmed();
+    _query = text.trimmed();
 
     playlist->addDeleteLock();
 
@@ -743,7 +736,7 @@ ControllerCore::ControllerCore() : WController()
         onQueryCompleted();
     }
 
-    QString ssource = WControllerPlaylist::createSource(id, "search", "tracks", _query);
+    QString source = WControllerPlaylist::createSource(backend, "search", "tracks", _query);
 
     WTrack track;
 
@@ -754,7 +747,7 @@ ControllerCore::ControllerCore() : WController()
     connect(_playlist, SIGNAL(queryEnded    ()), this, SLOT(onQueryEnded    ()));
     connect(_playlist, SIGNAL(queryCompleted()), this, SLOT(onQueryCompleted()));
 
-    _playlist->loadSource(ssource);
+    _playlist->loadSource(source);
 }
 
 /* Q_INVOKABLE */ void ControllerCore::loadLinks(const QString & source, bool safe)

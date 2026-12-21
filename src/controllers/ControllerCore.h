@@ -122,7 +122,8 @@ public: // Interface
 
     Q_INVOKABLE void load();
 
-    Q_INVOKABLE void loadTrack(WPlaylist * playlist, const QString & text);
+    Q_INVOKABLE void loadTrack(WPlaylist * playlist, const QString & text,
+                                                     const QString & backend);
 
     Q_INVOKABLE void loadLinks(const QString & source, bool safe);
 

@@ -1635,14 +1635,14 @@ void ControllerCore::onFeedUpdated()
         _loaderSuggest = NULL;
     }
 
-    if (_feeds->itemLabel(2) == "recent" && _loaderRecent)
+    if (_feeds->itemLabel(2) != "recent" && _loaderRecent)
     {
         delete _loaderRecent;
 
         _loaderRecent = NULL;
     }
 
-    if (_feeds->itemLabel(3) == "interactive" && _loaderInteractive)
+    if (_feeds->itemLabel(3) != "interactive" && _loaderInteractive)
     {
         WPlaylist * history = _loaderInteractive->history();
 

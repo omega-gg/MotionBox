@@ -2045,11 +2045,6 @@ Item
 
         if (index == -1)
         {
-            while (feeds.isFull)
-            {
-                feeds.removeAt(feeds.count - 1);
-            }
-
             pAddPlaylist(core.urlType(feed), feed);
         }
         else feeds.moveAt(index, indexFeeds);
@@ -2073,11 +2068,6 @@ Item
 
             // NOTE: If we've already pushed a backend feed we don't want a second one.
             if (hasFeed && type == LibraryItem.PlaylistFeed) return;
-
-            while (feeds.isFull)
-            {
-                feeds.removeAt(feeds.count - 1);
-            }
 
             pAddPlaylist(type, url);
         }
@@ -3304,7 +3294,7 @@ Item
                 history.title = qsTr("Tracks");
                 history.label = "tracks";
 
-                insertLibraryItem(0, history, listLibrary, feeds);
+                pInsertFeed(0, history);
             }
             else
             {
@@ -3340,9 +3330,19 @@ Item
             playlist.title = title;
             playlist.label = label;
 
-            insertLibraryItem(index, playlist, listLibrary, feeds);
+            pInsertFeed(index, playlist);
         }
         else feeds.moveAt(from, index);
+    }
+
+    function pInsertFeed(index, playlist)
+    {
+        while (feeds.isFull)
+        {
+            feeds.removeAt(feeds.count - 1);
+        }
+
+        insertLibraryItem(index, playlist, listLibrary, feeds);
     }
 
     //---------------------------------------------------------------------------------------------
@@ -3389,7 +3389,7 @@ Item
     {
         var playlist = controllerPlaylist.createPlaylist(type);
 
-        insertLibraryItem(indexFeeds, playlist, listLibrary, feeds);
+        pInsertFeed(indexFeeds, playlist);
 
         playlist.loadSource(url);
 

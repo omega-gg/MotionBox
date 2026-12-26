@@ -83,6 +83,9 @@ reads like its siblings:
      when it's missing and moves it back to its index when it moved. Before, a loader feed at
      another index was created a second time. The label at its index is checked first, so the
      usual case stays one read.
+   - `pInsertFeed(index, playlist)` removes the last feeds when the list is full (100). Before,
+     `WLibraryFolder` dropped the insert without an error, so an existing full list never got the
+     Downloads feed until a feed was removed by hand.
    - A new `indexLock` in `ScrollFolderCreate.qml`, which `PanelLibrary` sets to `indexFeeds` on
      the feeds: a drop can't go above the loaders, and a loader feed can't be moved.
 6. **`PanelLibrary.qml`:** `downloads` joins `pIsLoader`, with `st.icon16x16_download`, the same

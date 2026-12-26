@@ -221,9 +221,11 @@ PanelContextual
         {
             listFolder.currentId = -1;
 
+            var oldTarget = target;
+
             target = library.createLibraryItemFromId(listLibrary.currentId);
 
-            target.tryDelete();
+            if (oldTarget) oldTarget.tryDelete();
 
             scrollFolder.ensureVisible(0, 33);
 
@@ -596,12 +598,7 @@ PanelContextual
 
     function pApplyTarget()
     {
-        if (pFolder == target)
-        {
-            target.tryDelete();
-
-            return;
-        }
+        if (pFolder == target) return;
 
         pFolder = target;
 
@@ -1167,11 +1164,6 @@ PanelContextual
 
                     if (target.isFolder == false)
                     {
-                        if (oldTarget && oldTarget != library)
-                        {
-                            oldTarget.tryDelete();
-                        }
-
                         pFolder = null;
 
                         listFolder.currentId = -1;
@@ -1181,6 +1173,11 @@ PanelContextual
                     else if (target.isLoading == false)
                     {
                         pApplyTarget();
+                    }
+
+                    if (oldTarget && oldTarget != library)
+                    {
+                        oldTarget.tryDelete();
                     }
                 }
             }

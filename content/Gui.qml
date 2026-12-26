@@ -1397,10 +1397,7 @@ Item
     {
         if (tagItem)
         {
-            if (tagType == 1)
-            {
-                tagItem.tryDelete();
-            }
+            tagItem.tryDelete();
 
             tagType = -1;
             tagItem = null;
@@ -1732,50 +1729,56 @@ Item
 
     function insertTrackToPlaylist(source, folder, to)
     {
-        var item = createItemAt(folder, to);
+        if (folder.itemIsPlaylist(to) == false) return false;
 
-        if (item == null || item.isPlaylist == false)
-        {
-            return false;
-        }
+        var item = createItemAt(folder, to);
 
         var list = getListPlaylist(item);
 
+        var result;
+
         if (list)
         {
-            return list.insertSources(-1, source, true);
+            result = list.insertSources(-1, source, true);
         }
         else if (item.isFull == false)
         {
             item.insertSource(-1, source);
 
-            return true;
+            result = true;
         }
-        else return false;
+        else result = false;
+
+        item.tryDelete();
+
+        return result;
     }
 
     function copyTracksToPlaylist(playlist, indexes, folder, to)
     {
-        var item = createItemAt(folder, to);
+        if (folder.itemIsPlaylist(to) == false) return false;
 
-        if (item == null || item.isPlaylist == false)
-        {
-            return false;
-        }
+        var item = createItemAt(folder, to);
 
         var list = getListPlaylist(item);
 
+        var result;
+
         if (list)
         {
-            return list.copyTracksFrom(playlist, indexes, -1, true);
+            result = list.copyTracksFrom(playlist, indexes, -1, true);
         }
         else if (item.checkFull(indexes.length) == false)
         {
             playlist.copyTracksTo(indexes, item, -1);
 
-            return true;
+            result = true;
         }
-        else return false;
+        else result = false;
+
+        item.tryDelete();
+
+        return result;
     }
 
     //---------------------------------------------------------------------------------------------
@@ -1814,12 +1817,9 @@ Item
     {
         if (folderB.isFull) return false;
 
-        var playlistA = createItemAt(folderA, from);
+        if (folderA.itemIsPlaylist(from) == false) return false;
 
-        if (playlistA == null || playlistA.isPlaylist == false)
-        {
-            return false;
-        }
+        var playlistA = createItemAt(folderA, from);
 
         var playlistB = playlistA.duplicate();
 
@@ -3331,6 +3331,8 @@ Item
             playlist.label = label;
 
             pInsertFeed(index, playlist);
+
+            playlist.tryDelete();
         }
         else feeds.moveAt(from, index);
     }

@@ -172,7 +172,7 @@ Item
 
         if (type != 3)
         {
-            if (type == 1)
+            if (gui.tagItem)
             {
                 gui.tagItem.tryDelete();
             }

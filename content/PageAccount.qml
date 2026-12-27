@@ -81,14 +81,19 @@ ColumnScroll
 
             anchors.left: parent.left
 
+            anchors.leftMargin: (isSourceDefault) ? st.dp8 : 0
+
             anchors.verticalCenter: parent.verticalCenter
 
-            sourceSize: st.size32x32
+            sourceSize : st.size32x32
+            defaultSize: st.size16x16
 
             source: (current) ? current.cover : ""
 
+            sourceDefault: st.icon16x16_feed
+
             // NOTE: The backend cover keeps its colors.
-            enableFilter: false
+            enableFilter: isSourceDefault
         }
 
         BarTitleText

@@ -147,11 +147,16 @@ BasePanelSettings
 
             text: title
 
-            itemText.anchors.leftMargin: (itemIcon.width) ? itemIcon.width + st.dp8 : st.dp8
+            itemText.anchors.leftMargin: (itemIcon.width) ? background.height + st.dp8
+                                                          : st.dp8
 
             itemIcon.sourceSize: Qt.size(background.height, background.height)
 
-            itemIcon.enableFilter: false
+            itemIcon.defaultSize: st.size16x16
+
+            itemIcon.sourceDefault: (typeof cover != "undefined") ? st.icon16x16_feed : ""
+
+            itemIcon.enableFilter: itemIcon.isSourceDefault
 
             function onPress()
             {

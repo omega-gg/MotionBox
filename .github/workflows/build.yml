@@ -1,0 +1,170 @@
+# NOTE: The jobs of .azure-pipelines.yml, on GitHub Actions, with the same steps. The packages of
+#       every build go to the 'build' release, with the build number in their name.
+
+name: build
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+
+#--------------------------------------------------------------------------------------------------
+# Release
+#--------------------------------------------------------------------------------------------------
+
+  release:
+    runs-on: ubuntu-latest
+    steps:
+    - run: |
+        gh release view build || gh release create build --prerelease --title build --notes ""
+
+#--------------------------------------------------------------------------------------------------
+# Windows
+#--------------------------------------------------------------------------------------------------
+
+  win32_qt5:
+    needs: release
+    runs-on: windows-latest
+    steps:
+    - uses: actions/checkout@v5
+    - run: |
+        sh environment.sh qt5
+        sh build.sh win32 all
+        cd deploy
+        7z a ../MotionBox-win32-qt5-$GITHUB_RUN_NUMBER.zip *
+        gh release upload build ../MotionBox-win32-qt5-$GITHUB_RUN_NUMBER.zip --clobber
+
+  win64_qt6:
+    needs: release
+    runs-on: windows-latest
+    steps:
+    - uses: actions/checkout@v5
+    - run: |
+        sh environment.sh qt6
+        sh build.sh win64 all
+        cd deploy
+        7z a ../MotionBox-win64-qt6-$GITHUB_RUN_NUMBER.zip *
+        gh release upload build ../MotionBox-win64-qt6-$GITHUB_RUN_NUMBER.zip --clobber
+
+#--------------------------------------------------------------------------------------------------
+# macOS
+#--------------------------------------------------------------------------------------------------
+
+  macOS_qt5:
+    needs: release
+    runs-on: macos-15-intel
+    steps:
+    - uses: actions/checkout@v5
+    - run: |
+        sh environment.sh qt5
+        sh build.sh macOS all
+        cd deploy
+        zip -rqy ../MotionBox-macOS-qt5-$GITHUB_RUN_NUMBER.zip *
+        gh release upload build ../MotionBox-macOS-qt5-$GITHUB_RUN_NUMBER.zip --clobber
+
+  macOS_qt6:
+    needs: release
+    runs-on: macos-15-intel
+    steps:
+    - uses: actions/checkout@v5
+    - run: |
+        sh environment.sh qt6
+        sh build.sh macOS all
+        cd deploy
+        zip -rqy ../MotionBox-macOS-qt6-$GITHUB_RUN_NUMBER.zip *
+        gh release upload build ../MotionBox-macOS-qt6-$GITHUB_RUN_NUMBER.zip --clobber
+
+#--------------------------------------------------------------------------------------------------
+# Linux
+#--------------------------------------------------------------------------------------------------
+
+  linux32_qt5:
+    needs: release
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v5
+    # NOTE: i386 DNS resolution fails under the default seccomp profile.
+    - run: |
+        docker run -d --name ubuntu --security-opt seccomp=unconfined -v $PWD:/MotionBox i386/ubuntu:20.04 tail -f /dev/null
+        docker exec -t ubuntu bash -c "set -e;
+                                       cd /MotionBox;
+                                       apt-get update;
+                                       apt-get -y install sudo curl zip git;
+                                       sh environment.sh qt5;
+                                       sh build.sh linux all;
+                                       cd deploy;
+                                       zip -rqy ../MotionBox-linux32-qt5-$GITHUB_RUN_NUMBER.zip *"
+        gh release upload build MotionBox-linux32-qt5-$GITHUB_RUN_NUMBER.zip --clobber
+
+  linux64_qt5:
+    needs: release
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v5
+    - run: |
+        sh environment.sh qt5
+        sh build.sh linux all
+        cd deploy
+        zip -rqy ../MotionBox-linux64-qt5-$GITHUB_RUN_NUMBER.zip *
+        gh release upload build ../MotionBox-linux64-qt5-$GITHUB_RUN_NUMBER.zip --clobber
+
+  linux64_qt6:
+    needs: release
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v5
+    # NOTE: We need an older version to package the application.
+    # NOTE Qt6: Ubuntu 22.04 is required for glibc.
+    # NOTE FFmpeg: libva comes from the system, the linker needs it.
+    - run: |
+        docker run -d --name ubuntu -v $PWD:/MotionBox amd64/ubuntu:22.04 tail -f /dev/null
+        docker exec -t ubuntu bash -c "set -e;
+                                       cd /MotionBox;
+                                       apt-get update;
+                                       apt-get -y install sudo curl zip git libva2 libva-drm2;
+                                       sh environment.sh qt6;
+                                       sh build.sh linux all;
+                                       cd deploy;
+                                       zip -rqy ../MotionBox-linux64-qt6-$GITHUB_RUN_NUMBER.zip *"
+        gh release upload build MotionBox-linux64-qt6-$GITHUB_RUN_NUMBER.zip --clobber
+
+#--------------------------------------------------------------------------------------------------
+# Android
+#--------------------------------------------------------------------------------------------------
+
+  android_qt5:
+    needs: release
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v5
+    - run: |
+        sh environment.sh qt5
+        sh build.sh android all
+        cd deploy
+        zip -rqy ../MotionBox-android-qt5-$GITHUB_RUN_NUMBER.zip *
+        gh release upload build ../MotionBox-android-qt5-$GITHUB_RUN_NUMBER.zip --clobber
+
+  android_qt6:
+    needs: release
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v5
+    - run: |
+        sh environment.sh qt6
+        sh build.sh android all
+        cd deploy
+        zip -rqy ../MotionBox-android-qt6-$GITHUB_RUN_NUMBER.zip *
+        gh release upload build ../MotionBox-android-qt6-$GITHUB_RUN_NUMBER.zip --clobber

@@ -28,8 +28,25 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-    - run: |
+    # NOTE: GitHub allows 1000 files per release, so we only keep the last 30 builds and the ones
+    #       that our scripts download, which are listed in KEEP.
+    - env:
+        KEEP: ""
+      run: |
         gh release view build || gh release create build --prerelease --title build --notes ""
+
+        for name in $(gh release view build --json assets --jq ".assets[].name"); do
+
+            build=${name##*-}
+            build=${build%.zip}
+
+            case " $KEEP " in *" $build "*) continue;; esac
+
+            if [ $build -le $((GITHUB_RUN_NUMBER - 30)) ]; then
+
+                gh release delete-asset build $name --yes
+            fi
+        done
 
 #--------------------------------------------------------------------------------------------------
 # Windows

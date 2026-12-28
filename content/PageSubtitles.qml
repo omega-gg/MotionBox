@@ -422,6 +422,8 @@ Item
 
             gui.updateTrackSubtitle(-1);
 
+            panelSubtitles.clearIndex();
+
             if (pSearch) pItem.clearIndex();
         }
     }

@@ -102,7 +102,7 @@ PanelSettingsAction
             }
             else
             {
-                pIndex = 0;
+                pIndex = -1;
 
                 applySubtitle("", -1);
             }

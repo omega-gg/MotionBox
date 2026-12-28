@@ -31,7 +31,7 @@ jobs:
     # NOTE: GitHub allows 1000 files per release, so we only keep the last 30 builds and the ones
     #       that our scripts download, which are listed in KEEP.
     - env:
-        KEEP: ""
+        KEEP: "1"
       run: |
         gh release view build || gh release create build --prerelease --title build --notes ""
 
